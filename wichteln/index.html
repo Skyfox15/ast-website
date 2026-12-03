@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Wichteln</title>
+    <link rel="icon" type="image/svg+xml" href="/wichteln/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0A0A0B;
+        --surface: #111113;
+        --surface-2: #17171B;
+        --border: #232328;
+        --border-hover: #36363D;
+        --text: #F4F4F5;
+        --text-2: #A1A1AA;
+        --text-3: #71717A;
+        --accent: #FAFAFA;
+        --accent-ink: #09090B;
+        --green: #4ADE80;
+        --amber: #FBBF24;
+        --red: #F87171;
+        --red-bg: rgba(248, 113, 113, 0.08);
+        --red-border: rgba(248, 113, 113, 0.24);
+        --green-bg: rgba(74, 222, 128, 0.08);
+        --green-border: rgba(74, 222, 128, 0.24);
+        --amber-bg: rgba(251, 191, 36, 0.08);
+        --amber-border: rgba(251, 191, 36, 0.26);
+        --radius: 10px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button, input, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      button:disabled { cursor: not-allowed; opacity: 0.4; }
+      .tabular { font-variant-numeric: tabular-nums; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      /* Header */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(10, 10, 11, 0.9);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav { display: flex; align-items: center; gap: 4px; }
+
+      .nav-link {
+        padding: 6px 11px;
+        border-radius: 7px;
+        border: none;
+        background: transparent;
+        color: var(--text-3);
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.12s, background 0.12s;
+      }
+      .nav-link:hover { color: var(--text); background: var(--surface-2); }
+      .nav-link.active { color: var(--text); background: var(--surface-2); }
+
+      /* Main */
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+
+      .stack { display: flex; flex-direction: column; gap: 18px; }
+      .stack-sm { display: flex; flex-direction: column; gap: 12px; }
+
+      .head-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+      h2 { font-size: 13px; font-weight: 600; color: var(--text); margin: 0; }
+
+      .muted { color: var(--text-3); font-size: 13px; }
+      .sub { color: var(--text-2); font-size: 13.5px; }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12.5px;
+        color: var(--text-2);
+      }
+
+      .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--text-3); flex-shrink: 0; }
+      .dot.green { background: var(--green); }
+      .dot.amber { background: var(--amber); }
+
+      /* Panels */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      .panel-flush {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .panel-head {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        transition: border-color 0.12s, background 0.12s;
+      }
+      .btn:hover:not(:disabled) { border-color: var(--border-hover); background: #1F1F24; }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .btn-primary:hover:not(:disabled) { background: #E4E4E7; border-color: #E4E4E7; }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: transparent;
+        color: var(--text-2);
+      }
+      .btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+
+      .btn-danger {
+        background: transparent;
+        border-color: var(--red-border);
+        color: var(--red);
+      }
+      .btn-danger:hover:not(:disabled) { background: var(--red-bg); }
+
+      .btn-xs { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+      .btn-full { width: 100%; padding: 9px 14px; }
+
+      /* Forms */
+      .field { display: flex; flex-direction: column; gap: 5px; }
+      .field label { font-size: 12px; color: var(--text-2); }
+      .input, .textarea {
+        width: 100%;
+        padding: 8px 11px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13.5px;
+        outline: none;
+        transition: border-color 0.12s;
+      }
+      .input::placeholder, .textarea::placeholder { color: #52525B; }
+      .input:focus, .textarea:focus { border-color: #52525B; }
+      .textarea { resize: vertical; min-height: 70px; }
+
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid-addr { display: grid; grid-template-columns: 2.2fr 1fr; gap: 10px; }
+      .grid-plz { display: grid; grid-template-columns: 1fr 2.2fr; gap: 10px; }
+
+      /* Notices */
+      .msg {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-2);
+      }
+      .msg-error { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+      .msg-ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+      /* Rules Strip */
+      .rules-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+      .rule-cell { padding: 14px 18px; }
+      .rule-cell + .rule-cell { border-left: 1px solid var(--border); }
+      .rule-label { font-size: 11.5px; color: var(--text-3); margin-bottom: 3px; }
+      .rule-val { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+      .rule-note { padding: 13px 18px; font-size: 13px; color: var(--text-2); }
+
+      /* Partner Card */
+      .partner-name { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; margin: 6px 0 14px; }
+      .partner-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      /* List rows */
+      .row {
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+      }
+      .row:first-child { border-top: none; }
+
+      .tag {
+        font-size: 11px;
+        color: var(--text-3);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 2px 6px;
+      }
+      .tag-green { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
+      .tag-amber { color: var(--amber); border-color: var(--amber-border); background: var(--amber-bg); }
+
+      .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .hr { height: 1px; background: var(--border); margin: 4px 0; }
+
+      /* Auth */
+      .auth-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+      }
+      .auth-box { width: 100%; max-width: 390px; }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        padding: 3px;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        margin-bottom: 18px;
+      }
+      .tab {
+        padding: 6px 4px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--text-3);
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+      .tab.active { background: var(--surface-2); color: var(--text); }
+
+      /* Modal */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        width: 100%;
+        max-width: 440px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-head {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+      .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+
+      @media (max-width: 620px) {
+        .rules-grid, .partner-grid, .grid-2 { grid-template-columns: 1fr; }
+        .rule-cell + .rule-cell { border-left: none; border-top: 1px solid var(--border); }
+        .wrap { padding: 20px 14px 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      (() => {
+        const BASE_PATH = '/wichteln';
+
+        const esc = (s) =>
+          String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        async function api(path, options = {}) {
+          const res = await fetch(`${BASE_PATH}/api${path}`, {
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+            ...options,
+          });
+          const data = res.headers.get('content-type')?.includes('application/json')
+            ? await res.json()
+            : null;
+          if (!res.ok) throw new Error(data?.error || `Fehler (${res.status})`);
+          return data;
+        }
+
+        const state = {
+          route: '/',
+          authTab: 'login',
+          publicStatus: null,
+          user: null,
+          dashboard: null,
+          adminParticipants: [],
+          adminSettings: null,
+          loading: true,
+          error: null,
+          notice: null,
+          modal: null,
+          editTarget: null,
+          modalError: null,
+          copiedKey: null,
+        };
+
+        function getSubPath() {
+          const p = window.location.pathname;
+          return BASE_PATH && p.startsWith(BASE_PATH) ? p.slice(BASE_PATH.length) || '/' : p || '/';
+        }
+
+        function navigate(subPath, replace = false) {
+          const target = `${BASE_PATH}${subPath}`;
+          if (replace) history.replaceState(null, '', target);
+          else history.pushState(null, '', target);
+          state.route = subPath;
+          state.error = null;
+          state.notice = null;
+          state.modal = null;
+          void loadCurrentRoute();
+        }
+
+        window.addEventListener('popstate', () => {
+          state.route = getSubPath();
+          void loadCurrentRoute();
+        });
+
+        async function bootstrap() {
+          state.route = getSubPath();
+          try {
+            const me = await api('/auth/me');
+            state.user = me.user;
+          } catch {
+            state.user = null;
+          }
+
+          if (!state.user) {
+            try {
+              state.publicStatus = await api('/auth/status');
+              if (!state.publicStatus.hasOwner || state.route === '/register') {
+                state.authTab = 'register';
+              }
+            } catch {}
+            if (state.route !== '/login' && state.route !== '/register') {
+              history.replaceState(null, '', `${BASE_PATH}/login`);
+              state.route = '/login';
+            }
+            state.loading = false;
+            render();
+            return;
+          }
+
+          if (
+            state.route === '/' ||
+            state.route === '/index.html' ||
+            state.route === '/login' ||
+            state.route === '/register'
+          ) {
+            history.replaceState(null, '', `${BASE_PATH}/dashboard`);
+            state.route = '/dashboard';
+          }
+          await loadCurrentRoute();
+        }
+
+        async function loadCurrentRoute() {
+          if (!state.user) {
+            if (!state.publicStatus) {
+              try { state.publicStatus = await api('/auth/status'); } catch {}
+            }
+            state.loading = false;
+            render();
+            return;
+          }
+          if (state.route === '/admin' && state.user.role !== 'owner') {
+            return navigate('/dashboard', true);
+          }
+
+          state.loading = true;
+          render();
+          try {
+            if (state.route === '/admin') {
+              const res = await api('/admin/participants');
+              state.adminParticipants = res.participants;
+              state.adminSettings = res.settings;
+            } else {
+              const res = await api('/dashboard');
+              state.dashboard = res;
+              state.user = res.user;
+            }
+          } catch (err) {
+            state.error = err.message;
+          } finally {
+            state.loading = false;
+            render();
+          }
+        }
+
+        function renderShell(title, bodyHtml) {
+          const isAdmin = state.route === '/admin';
+          return `
+            <header class="topbar">
+              <div class="topbar-inner">
+                <a href="${BASE_PATH}/dashboard" data-nav="/dashboard" class="brand">${esc(title)}</a>
+                <nav class="nav">
+                  <a href="${BASE_PATH}/dashboard" data-nav="/dashboard" class="nav-link ${!isAdmin ? 'active' : ''}">Dashboard</a>
+                  ${
+                    state.user?.role === 'owner'
+                      ? `<a href="${BASE_PATH}/admin" data-nav="/admin" class="nav-link ${isAdmin ? 'active' : ''}">Verwaltung</a>`
+                      : ''
+                  }
+                  <button type="button" class="nav-link" data-action="logout">Abmelden</button>
+                </nav>
+              </div>
+            </header>
+            <main class="wrap">${bodyHtml}</main>
+          `;
+        }
+
+        function renderAuth() {
+          const st = state.publicStatus;
+          const tab = state.authTab;
+          const budget = st ? `${st.budgetMin} € – ${st.budgetMax} €` : '15 € – 20 €';
+
+          return `
+            <div class="auth-wrap">
+              <div class="auth-box stack-sm">
+                <div style="margin-bottom:4px;">
+                  <h1>${esc(st?.title || 'Wichtelrunde')}</h1>
+                  <div class="muted tabular" style="margin-top:3px;">Budget ${budget}</div>
+                </div>
+
+                <div class="panel">
+                  <div class="tabs">
+                    <button type="button" class="tab ${tab === 'login' ? 'active' : ''}" data-auth-tab="login">Anmelden</button>
+                    <button type="button" class="tab ${tab === 'register' ? 'active' : ''}" data-auth-tab="register">Registrieren</button>
+                    <button type="button" class="tab ${tab === 'claim' ? 'active' : ''}" data-auth-tab="claim">Code</button>
+                  </div>
+
+                  ${
+                    tab === 'register' && st && !st.hasOwner
+                      ? `<div class="msg msg-ok" style="margin-bottom:14px;">Erster Account wird automatisch Admin.</div>`
+                      : ''
+                  }
+                  ${
+                    tab === 'register' && st?.isDrawn
+                      ? `<div class="msg" style="margin-bottom:14px;">Auslosung abgeschlossen. Keine Registrierung mehr möglich.</div>`
+                      : ''
+                  }
+                  ${state.error ? `<div class="msg msg-error" style="margin-bottom:14px;">${esc(state.error)}</div>` : ''}
+
+                  <form id="auth-form" class="stack-sm" novalidate>
+                    ${
+                      tab === 'claim'
+                        ? `
+                          <div class="field">
+                            <label>Einladungscode</label>
+                            <input class="input mono" name="claimCode" required placeholder="AB12-CD34" style="text-transform:uppercase;" />
+                          </div>
+                          <div class="field">
+                            <label>Neues Passwort</label>
+                            <input class="input" type="password" name="password" required autocomplete="new-password" placeholder="Mind. 6 Zeichen" />
+                          </div>
+                        `
+                        : `
+                          <div class="field">
+                            <label>Name</label>
+                            <input class="input" name="name" required autocomplete="username" placeholder="Vor- und Nachname" />
+                          </div>
+                          <div class="field">
+                            <label>Passwort</label>
+                            <input class="input" type="password" name="password" required autocomplete="${tab === 'login' ? 'current-password' : 'new-password'}" placeholder="${tab === 'login' ? '••••••••' : 'Mind. 6 Zeichen'}" />
+                          </div>
+                        `
+                    }
+
+                    ${
+                      tab === 'register'
+                        ? `
+                          <div class="hr"></div>
+                          <div class="grid-addr">
+                            <div class="field"><label>Straße</label><input class="input" name="street" required placeholder="Musterstraße" /></div>
+                            <div class="field"><label>Nr.</label><input class="input" name="houseNumber" required placeholder="12a" /></div>
+                          </div>
+                          <div class="grid-plz">
+                            <div class="field"><label>PLZ</label><input class="input tabular" name="postalCode" required placeholder="10115" /></div>
+                            <div class="field"><label>Stadt</label><input class="input" name="city" required placeholder="Berlin" /></div>
+                          </div>
+                          <div class="field">
+                            <label>Wunschzettel (optional)</label>
+                            <textarea class="textarea" name="wishlist" maxlength="500" placeholder="Hinweise, Vorlieben, Allergien..."></textarea>
+                          </div>
+                        `
+                        : ''
+                    }
+
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;" ${tab === 'register' && st?.isDrawn ? 'disabled' : ''}>
+                      ${tab === 'login' ? 'Anmelden' : tab === 'claim' ? 'Aktivieren' : 'Registrieren'}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderDashboard() {
+          const d = state.dashboard;
+          if (!d) return renderShell('Wichteln', `<div class="muted">Laden...</div>`);
+
+          const partnerSection =
+            d.settings.isDrawn && d.assignment
+              ? `
+                <section class="panel">
+                  <div class="head-row">
+                    <h2>Dein Wichtelpartner</h2>
+                    <button type="button" class="btn btn-xs" data-action="copy-partner-address">
+                      ${state.copiedKey === 'partner' ? 'Kopiert' : 'Adresse kopieren'}
+                    </button>
+                  </div>
+                  <div class="partner-name">${esc(d.assignment.name)}</div>
+                  <div class="partner-grid">
+                    <div>
+                      <div class="rule-label">Versandadresse</div>
+                      <div style="line-height:1.6;">
+                        <div>${esc(d.assignment.street)} ${esc(d.assignment.houseNumber)}</div>
+                        <div class="tabular">${esc(d.assignment.postalCode)} ${esc(d.assignment.city)}</div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="rule-label">Wunschzettel</div>
+                      <div class="sub" style="white-space:pre-wrap;">
+                        ${d.assignment.wishlist ? esc(d.assignment.wishlist) : '<span class="muted">Keine Hinweise hinterlegt.</span>'}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              `
+              : `
+                <section class="panel">
+                  <div class="head-row">
+                    <div>
+                      <h2>Dein Wichtelpartner</h2>
+                      <div style="font-size:15px;font-weight:500;margin-top:6px;">Noch nicht ausgelost</div>
+                      <div class="muted" style="margin-top:3px;">
+                        Sobald ausgelost wurde, erscheinen hier dauerhaft Name, Versandadresse und Wunschzettel.
+                      </div>
+                    </div>
+                    ${
+                      d.user.role === 'owner'
+                        ? `<a href="${BASE_PATH}/admin" data-nav="/admin" class="btn btn-primary">Zur Auslosung</a>`
+                        : ''
+                    }
+                  </div>
+                </section>
+              `;
+
+          const poolRows = d.participants
+            .map(
+              (p) => `
+              <div class="row">
+                <span>${esc(p.name)}</span>
+                <div class="flex-row">
+                  ${p.role === 'owner' ? `<span class="tag">Admin</span>` : ''}
+                  ${p.isCurrentUser ? `<span class="tag tag-green">Du</span>` : ''}
+                </div>
+              </div>
+            `
+            )
+            .join('');
+
+          const content = `
+            <div class="stack">
+              <div class="head-row">
+                <div>
+                  <h1>${esc(d.user.name)}</h1>
+                  <div class="status" style="margin-top:4px;">
+                    <span class="dot ${d.settings.isDrawn ? 'green' : 'amber'}"></span>
+                    ${d.settings.isDrawn ? 'Auslosung abgeschlossen' : 'Warten auf Auslosung durch den Organisator'}
+                  </div>
+                </div>
+                <button type="button" class="btn" data-action="open-profile">Meine Daten</button>
+              </div>
+
+              ${state.notice ? `<div class="msg msg-ok">${esc(state.notice)}</div>` : ''}
+              ${state.error ? `<div class="msg msg-error">${esc(state.error)}</div>` : ''}
+
+              ${partnerSection}
+
+              <section class="panel-flush">
+                <div class="rules-grid">
+                  <div class="rule-cell">
+                    <div class="rule-label">Verbindliches Budget</div>
+                    <div class="rule-val tabular">${d.settings.budgetMin} € – ${d.settings.budgetMax} €</div>
+                  </div>
+                  <div class="rule-cell">
+                    <div class="rule-label">Übergabe / Termin</div>
+                    <div class="rule-val">${esc(d.settings.handoverDate || 'Offen')}</div>
+                  </div>
+                </div>
+                <div class="rule-note">${esc(d.settings.shippingNote)}</div>
+              </section>
+
+              <div class="grid-2" style="align-items:start;">
+                <section class="panel-flush">
+                  <div class="panel-head">
+                    <h2>Teilnehmer</h2>
+                    <span class="muted tabular">${d.participants.length}</span>
+                  </div>
+                  <div>${poolRows}</div>
+                </section>
+
+                <section class="panel">
+                  <div class="head-row" style="margin-bottom:10px;">
+                    <h2>Deine Adresse</h2>
+                    <button type="button" class="btn btn-xs" data-action="open-profile">Bearbeiten</button>
+                  </div>
+                  <div class="sub" style="line-height:1.6;">
+                    <div>${esc(d.user.street)} ${esc(d.user.houseNumber)}</div>
+                    <div class="tabular">${esc(d.user.postalCode)} ${esc(d.user.city)}</div>
+                  </div>
+                  ${
+                    d.user.wishlist
+                      ? `<div class="hr" style="margin:12px 0;"></div>
+                         <div class="rule-label">Dein Wunschzettel</div>
+                         <div class="muted" style="white-space:pre-wrap;">${esc(d.user.wishlist)}</div>`
+                      : ''
+                  }
+                </section>
+              </div>
+            </div>
+          `;
+
+          return renderShell(d.settings.title, content);
+        }
+
+        function renderAdmin() {
+          const settings = state.adminSettings;
+          const list = state.adminParticipants;
+          const missing = Math.max(0, 3 - list.length);
+          const canDraw = Boolean(settings && !settings.isDrawn && list.length >= 3);
+
+          const rows = list
+            .map(
+              (p) => `
+              <div class="row" style="flex-wrap:wrap;">
+                <div style="min-width:0;flex:1;">
+                  <div class="flex-row">
+                    <span style="font-weight:500;">${esc(p.name)}</span>
+                    ${p.role === 'owner' ? `<span class="tag">Admin</span>` : ''}
+                    ${
+                      p.claimCode
+                        ? `<button type="button" class="tag tag-amber mono" style="cursor:pointer;" data-action="copy-code" data-code="${esc(p.claimCode)}" data-id="${p.id}" title="Klicken zum Kopieren">
+                            ${state.copiedKey === `code-${p.id}` ? 'Kopiert' : `Code: ${esc(p.claimCode)}`}
+                          </button>`
+                        : `<span class="tag tag-green">Aktiv</span>`
+                    }
+                  </div>
+                  <div class="muted" style="font-size:12.5px;margin-top:3px;">
+                    ${esc(p.street)} ${esc(p.houseNumber)}, ${esc(p.postalCode)} ${esc(p.city)}
+                  </div>
+                </div>
+                <div class="flex-row">
+                  <button type="button" class="btn btn-xs" data-action="edit-participant" data-id="${p.id}">Bearbeiten</button>
+                  ${
+                    p.id !== state.user.id && !settings?.isDrawn
+                      ? `<button type="button" class="btn btn-xs btn-danger" data-action="delete-participant" data-id="${p.id}">Entfernen</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `
+            )
+            .join('');
+
+          const content = `
+            <div class="stack">
+              <div class="head-row">
+                <h1>Verwaltung</h1>
+                ${
+                  !settings?.isDrawn
+                    ? `<button type="button" class="btn" data-action="open-create">+ Teilnehmer hinzufügen</button>`
+                    : `<a href="${BASE_PATH}/dashboard" data-nav="/dashboard" class="btn btn-primary">Meinen Wichtel ansehen</a>`
+                }
+              </div>
+
+              ${state.notice ? `<div class="msg msg-ok">${esc(state.notice)}</div>` : ''}
+              ${state.error ? `<div class="msg msg-error">${esc(state.error)}</div>` : ''}
+
+              <section class="panel">
+                <div class="head-row">
+                  <div>
+                    <h2>Auslosung</h2>
+                    <div class="status" style="margin-top:6px;">
+                      <span class="dot ${settings?.isDrawn ? 'green' : canDraw ? 'green' : 'amber'}"></span>
+                      ${
+                        settings?.isDrawn
+                          ? `Abgeschlossen für ${list.length} Teilnehmer`
+                          : canDraw
+                            ? `Bereit (${list.length} Teilnehmer im Pool)`
+                            : `Noch ${missing} ${missing === 1 ? 'Teilnehmer' : 'Teilnehmer'} nötig (${list.length}/3)`
+                      }
+                    </div>
+                  </div>
+                  ${
+                    !settings?.isDrawn
+                      ? `<button type="button" class="btn btn-primary" ${canDraw ? '' : 'disabled'} data-action="open-draw">Wichtel jetzt auslosen</button>`
+                      : ''
+                  }
+                </div>
+              </section>
+
+              <section class="panel-flush">
+                <div class="panel-head">
+                  <h2>Teilnehmer (${list.length})</h2>
+                  <span class="muted" style="font-size:12px;">Zulosungen bleiben verborgen</span>
+                </div>
+                <div>${rows}</div>
+              </section>
+
+              ${
+                settings
+                  ? `
+                <section class="panel">
+                  <h2 style="margin-bottom:14px;">Runden-Einstellungen</h2>
+                  <form id="settings-form" class="stack-sm">
+                    <div class="grid-2">
+                      <div class="field">
+                        <label>Titel</label>
+                        <input class="input" name="title" required value="${esc(settings.title)}" />
+                      </div>
+                      <div class="field">
+                        <label>Übergabedatum</label>
+                        <input class="input" name="handoverDate" value="${esc(settings.handoverDate)}" placeholder="z. B. 24. Dezember" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>Versand-Hinweis</label>
+                      <textarea class="textarea" name="shippingNote" required>${esc(settings.shippingNote)}</textarea>
+                    </div>
+                    <div class="head-row">
+                      <span class="muted tabular" style="font-size:12px;">Budget: ${settings.budgetMin} € – ${settings.budgetMax} € (verbindlich)</span>
+                      <button type="submit" class="btn">Speichern</button>
+                    </div>
+                  </form>
+                </section>
+              `
+                  : ''
+              }
+            </div>
+          `;
+
+          return renderShell(settings?.title || 'Wichteln', content);
+        }
+
+        function renderModal() {
+          if (!state.modal) return '';
+
+          if (state.modal === 'profile') {
+            const u = state.user;
+            return `
+              <div class="backdrop" data-close-modal="true">
+                <div class="modal">
+                  <div class="modal-head">
+                    <strong style="font-size:14px;">Meine Daten</strong>
+                    <button type="button" class="btn btn-ghost btn-xs" data-action="close-modal">✕</button>
+                  </div>
+                  <form id="profile-form" class="modal-body" novalidate>
+                    ${state.modalError ? `<div class="msg msg-error">${esc(state.modalError)}</div>` : ''}
+                    <div class="grid-addr">
+                      <div class="field"><label>Straße</label><input class="input" name="street" required value="${esc(u.street)}" /></div>
+                      <div class="field"><label>Nr.</label><input class="input" name="houseNumber" required value="${esc(u.houseNumber)}" /></div>
+                    </div>
+                    <div class="grid-plz">
+                      <div class="field"><label>PLZ</label><input class="input tabular" name="postalCode" required value="${esc(u.postalCode)}" /></div>
+                      <div class="field"><label>Stadt</label><input class="input" name="city" required value="${esc(u.city)}" /></div>
+                    </div>
+                    <div class="field">
+                      <label>Wunschzettel</label>
+                      <textarea class="textarea" name="wishlist" maxlength="500">${esc(u.wishlist)}</textarea>
+                    </div>
+                    <div class="hr"></div>
+                    <div class="field">
+                      <label>Neues Passwort (optional)</label>
+                      <input class="input" type="password" name="newPassword" placeholder="Leer lassen zum Beibehalten" />
+                    </div>
+                    <div class="modal-foot">
+                      <button type="button" class="btn btn-ghost" data-action="close-modal">Abbrechen</button>
+                      <button type="submit" class="btn btn-primary">Speichern</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            `;
+          }
+
+          if (state.modal === 'createParticipant' || state.modal === 'editParticipant') {
+            const isEdit = state.modal === 'editParticipant';
+            const t = isEdit ? state.editTarget : { name: '', street: '', houseNumber: '', postalCode: '', city: '', wishlist: '' };
+            return `
+              <div class="backdrop" data-close-modal="true">
+                <div class="modal">
+                  <div class="modal-head">
+                    <strong style="font-size:14px;">${isEdit ? 'Teilnehmer bearbeiten' : 'Teilnehmer anlegen'}</strong>
+                    <button type="button" class="btn btn-ghost btn-xs" data-action="close-modal">✕</button>
+                  </div>
+                  <form id="participant-form" class="modal-body" novalidate>
+                    ${state.modalError ? `<div class="msg msg-error">${esc(state.modalError)}</div>` : ''}
+                    <div class="field"><label>Name</label><input class="input" name="name" required value="${esc(t.name)}" /></div>
+                    <div class="grid-addr">
+                      <div class="field"><label>Straße</label><input class="input" name="street" required value="${esc(t.street)}" /></div>
+                      <div class="field"><label>Nr.</label><input class="input" name="houseNumber" required value="${esc(t.houseNumber)}" /></div>
+                    </div>
+                    <div class="grid-plz">
+                      <div class="field"><label>PLZ</label><input class="input tabular" name="postalCode" required value="${esc(t.postalCode)}" /></div>
+                      <div class="field"><label>Stadt</label><input class="input" name="city" required value="${esc(t.city)}" /></div>
+                    </div>
+                    <div class="field">
+                      <label>Wunschzettel (optional)</label>
+                      <textarea class="textarea" name="wishlist" maxlength="500">${esc(t.wishlist)}</textarea>
+                    </div>
+                    <div class="hr"></div>
+                    <div class="field">
+                      <label>${isEdit ? 'Passwort zurücksetzen (optional)' : 'Initial-Passwort (leer = Einladungscode)'}</label>
+                      <input class="input" type="password" name="password" placeholder="Mind. 6 Zeichen" />
+                    </div>
+                    ${
+                      isEdit && t.id !== state.user.id
+                        ? `<label class="flex-row muted" style="font-size:12px;cursor:pointer;">
+                            <input type="checkbox" name="regenerateClaimCode" /> Neuen Einladungscode generieren
+                          </label>`
+                        : ''
+                    }
+                    <div class="modal-foot">
+                      <button type="button" class="btn btn-ghost" data-action="close-modal">Abbrechen</button>
+                      <button type="submit" class="btn btn-primary">Speichern</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            `;
+          }
+
+          if (state.modal === 'confirmDraw') {
+            return `
+              <div class="backdrop" data-close-modal="true">
+                <div class="modal" style="max-width:380px;">
+                  <div class="modal-head">
+                    <strong style="font-size:14px;">Wichtel jetzt auslosen?</strong>
+                    <button type="button" class="btn btn-ghost btn-xs" data-action="close-modal">✕</button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="sub">
+                      Alle ${state.adminParticipants.length} Teilnehmenden werden jetzt verbindlich in einem geschlossenen Kreis zugelost. Danach können keine Personen mehr geändert werden.
+                    </div>
+                    <div class="modal-foot">
+                      <button type="button" class="btn btn-ghost" data-action="close-modal">Abbrechen</button>
+                      <button type="button" class="btn btn-primary" data-action="confirm-draw">Jetzt auslosen</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return '';
+        }
+
+        function render() {
+          const root = document.getElementById('app');
+          if (state.loading && !state.user && !state.publicStatus) {
+            root.innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;" class="muted">Laden...</div>`;
+            return;
+          }
+          const page = !state.user ? renderAuth() : state.route === '/admin' ? renderAdmin() : renderDashboard();
+          root.innerHTML = page + renderModal();
+        }
+
+        document.addEventListener('click', async (e) => {
+          const navLink = e.target.closest('[data-nav]');
+          if (navLink) {
+            e.preventDefault();
+            navigate(navLink.getAttribute('data-nav'));
+            return;
+          }
+
+          const tabBtn = e.target.closest('[data-auth-tab]');
+          if (tabBtn) {
+            state.authTab = tabBtn.getAttribute('data-auth-tab');
+            state.error = null;
+            render();
+            return;
+          }
+
+          if (e.target.dataset?.closeModal === 'true') {
+            state.modal = null;
+            state.modalError = null;
+            render();
+            return;
+          }
+
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl || actionEl.disabled) return;
+          const action = actionEl.getAttribute('data-action');
+
+          if (action === 'close-modal') {
+            state.modal = null;
+            state.modalError = null;
+            render();
+          } else if (action === 'logout') {
+            try { await api('/auth/logout', { method: 'POST' }); } catch {}
+            state.user = null;
+            state.dashboard = null;
+            state.adminParticipants = [];
+            state.authTab = 'login';
+            try { state.publicStatus = await api('/auth/status'); } catch {}
+            navigate('/login', true);
+          } else if (action === 'open-profile') {
+            state.modal = 'profile';
+            state.modalError = null;
+            render();
+          } else if (action === 'copy-partner-address') {
+            const a = state.dashboard?.assignment;
+            if (!a) return;
+            try {
+              await navigator.clipboard.writeText(`${a.name}\n${a.street} ${a.houseNumber}\n${a.postalCode} ${a.city}`);
+              state.copiedKey = 'partner';
+              render();
+              setTimeout(() => { state.copiedKey = null; render(); }, 1800);
+            } catch {}
+          } else if (action === 'copy-code') {
+            const code = actionEl.getAttribute('data-code');
+            const id = actionEl.getAttribute('data-id');
+            try {
+              await navigator.clipboard.writeText(code);
+              state.copiedKey = `code-${id}`;
+              render();
+              setTimeout(() => { state.copiedKey = null; render(); }, 1800);
+            } catch {}
+          } else if (action === 'open-create') {
+            state.modal = 'createParticipant';
+            state.editTarget = null;
+            state.modalError = null;
+            render();
+          } else if (action === 'edit-participant') {
+            const id = Number(actionEl.getAttribute('data-id'));
+            state.editTarget = state.adminParticipants.find((p) => p.id === id) || null;
+            if (state.editTarget) {
+              state.modal = 'editParticipant';
+              state.modalError = null;
+              render();
+            }
+          } else if (action === 'delete-participant') {
+            const id = Number(actionEl.getAttribute('data-id'));
+            const p = state.adminParticipants.find((x) => x.id === id);
+            if (!p || !window.confirm(`„${p.name}“ wirklich entfernen?`)) return;
+            try {
+              await api(`/admin/participants/${id}`, { method: 'DELETE' });
+              state.adminParticipants = state.adminParticipants.filter((x) => x.id !== id);
+              state.notice = `${p.name} entfernt.`;
+              state.error = null;
+              render();
+            } catch (err) {
+              state.error = err.message;
+              render();
+            }
+          } else if (action === 'open-draw') {
+            state.modal = 'confirmDraw';
+            render();
+          } else if (action === 'confirm-draw') {
+            actionEl.disabled = true;
+            actionEl.textContent = 'Lost aus...';
+            try {
+              const res = await api('/admin/draw', { method: 'POST' });
+              state.adminSettings = { ...state.adminSettings, isDrawn: true, drawnAt: res.drawnAt };
+              state.modal = null;
+              state.notice = `Auslosung für ${res.participantCount} Personen abgeschlossen.`;
+              state.error = null;
+              render();
+            } catch (err) {
+              state.modal = null;
+              state.error = err.message;
+              render();
+            }
+          }
+        });
+
+        document.addEventListener('submit', async (e) => {
+          const form = e.target;
+          e.preventDefault();
+          const fd = new FormData(form);
+          const get = (k) => String(fd.get(k) || '').trim();
+
+          if (form.id === 'auth-form') {
+            state.error = null;
+            const tab = state.authTab;
+            try {
+              let res;
+              if (tab === 'login') {
+                if (!get('name') || !fd.get('password')) throw new Error('Name und Passwort erforderlich.');
+                res = await api('/auth/login', {
+                  method: 'POST',
+                  body: JSON.stringify({ name: get('name'), password: String(fd.get('password')) }),
+                });
+              } else if (tab === 'claim') {
+                if (!get('claimCode')) throw new Error('Einladungscode erforderlich.');
+                if (String(fd.get('password')).length < 6) throw new Error('Passwort mind. 6 Zeichen.');
+                res = await api('/auth/claim', {
+                  method: 'POST',
+                  body: JSON.stringify({ claimCode: get('claimCode'), password: String(fd.get('password')) }),
+                });
+              } else {
+                if (get('name').length < 2) throw new Error('Bitte Namen angeben.');
+                if (String(fd.get('password')).length < 6) throw new Error('Passwort mind. 6 Zeichen.');
+                if (!get('street') || !get('houseNumber') || !get('postalCode') || !get('city')) {
+                  throw new Error('Bitte alle Adressfelder ausfüllen.');
+                }
+                res = await api('/auth/register', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    name: get('name'),
+                    password: String(fd.get('password')),
+                    street: get('street'),
+                    houseNumber: get('houseNumber'),
+                    postalCode: get('postalCode'),
+                    city: get('city'),
+                    wishlist: get('wishlist'),
+                  }),
+                });
+              }
+              state.user = res.user;
+              navigate('/dashboard', true);
+            } catch (err) {
+              state.error = err.message;
+              render();
+            }
+            return;
+          }
+
+          if (form.id === 'profile-form') {
+            state.modalError = null;
+            try {
+              if (!get('street') || !get('houseNumber') || !get('postalCode') || !get('city')) {
+                throw new Error('Alle Adressfelder sind Pflichtfelder.');
+              }
+              const newPassword = String(fd.get('newPassword') || '');
+              if (newPassword && newPassword.length < 6) throw new Error('Passwort mind. 6 Zeichen.');
+              const res = await api('/profile', {
+                method: 'PATCH',
+                body: JSON.stringify({
+                  street: get('street'),
+                  houseNumber: get('houseNumber'),
+                  postalCode: get('postalCode'),
+                  city: get('city'),
+                  wishlist: get('wishlist'),
+                  newPassword: newPassword || undefined,
+                }),
+              });
+              state.user = res.user;
+              if (state.dashboard) state.dashboard.user = res.user;
+              state.modal = null;
+              state.notice = 'Gespeichert.';
+              render();
+            } catch (err) {
+              state.modalError = err.message;
+              render();
+            }
+            return;
+          }
+
+          if (form.id === 'participant-form') {
+            state.modalError = null;
+            try {
+              if (get('name').length < 2 || !get('street') || !get('houseNumber') || !get('postalCode') || !get('city')) {
+                throw new Error('Name und vollständige Adresse erforderlich.');
+              }
+              const password = String(fd.get('password') || '');
+              if (password && password.length < 6) throw new Error('Passwort mind. 6 Zeichen.');
+              if (state.modal === 'createParticipant') {
+                const res = await api('/admin/participants', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    name: get('name'),
+                    street: get('street'),
+                    houseNumber: get('houseNumber'),
+                    postalCode: get('postalCode'),
+                    city: get('city'),
+                    wishlist: get('wishlist'),
+                    initialPassword: password || undefined,
+                  }),
+                });
+                state.adminParticipants.push(res.participant);
+                state.notice = res.participant.claimCode
+                  ? `${res.participant.name} angelegt (Code: ${res.participant.claimCode}).`
+                  : `${res.participant.name} angelegt.`;
+              } else {
+                const id = state.editTarget.id;
+                const res = await api(`/admin/participants/${id}`, {
+                  method: 'PATCH',
+                  body: JSON.stringify({
+                    name: get('name'),
+                    street: get('street'),
+                    houseNumber: get('houseNumber'),
+                    postalCode: get('postalCode'),
+                    city: get('city'),
+                    wishlist: get('wishlist'),
+                    resetPassword: password || undefined,
+                    regenerateClaimCode: fd.get('regenerateClaimCode') === 'on',
+                  }),
+                });
+                state.adminParticipants = state.adminParticipants.map((p) => (p.id === id ? res.participant : p));
+                state.notice = `${res.participant.name} aktualisiert.`;
+              }
+              state.modal = null;
+              render();
+            } catch (err) {
+              state.modalError = err.message;
+              render();
+            }
+            return;
+          }
+
+          if (form.id === 'settings-form') {
+            try {
+              const res = await api('/admin/settings', {
+                method: 'PATCH',
+                body: JSON.stringify({
+                  title: get('title'),
+                  handoverDate: get('handoverDate'),
+                  shippingNote: get('shippingNote'),
+                }),
+              });
+              state.adminSettings = res.settings;
+              state.notice = 'Einstellungen gespeichert.';
+              state.error = null;
+              render();
+            } catch (err) {
+              state.error = err.message;
+              render();
+            }
+          }
+        });
+
+        void bootstrap();
+      })();
+    </script>
+  </body>
+</html>

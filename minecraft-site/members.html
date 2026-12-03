@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e11" />
+  <meta name="description" content="Mitglieder & Team-Verzeichnis der Astakrobaten – Anführer, Stellvertreter und Koordinatoren im Überblick." />
+  <title>Die Astakrobaten — Mitglieder</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astakrobaten.cc/members.html">
+  <meta property="og:title" content="Die Astakrobaten — Mitglieder">
+  <meta property="og:description" content="Unser Kern-Team im Überblick: Anführer, Stellvertreter und Koordinatoren.">
+  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    .roster-group { margin-bottom: 40px; }
+    .roster-group:last-of-type { margin-bottom: 0; }
+    .group-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .group-header h2 {
+      font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 8px;
+    }
+    .group-header .count-tag {
+      font: 500 12px var(--mono); color: var(--muted);
+    }
+    .roster-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;
+    }
+    .empty-state {
+      display: none; padding: 48px 24px; text-align: center; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+    .status-legend {
+      display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .status-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .status-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="brand" aria-label="Zur Startseite">
+          <img src="logo.png" alt="Astakrobaten Logo">
+          <span>Die Astakrobaten</span>
+        </a>
+        <div class="links">
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html" class="active">Mitglieder</a>
+          <a href="galerie.html">Galerie</a>
+          <a href="rules.html">Regeln</a>
+          <a href="contact.html">Kontakt</a>
+          <a href="astattack/astattack.html" class="nav-wiki">
+            <span>Astattack Wiki</span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="nav-right">
+          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
+            <span class="status-led"></span>
+            <span>astakrobaten.cc</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Start</a>
+        <a href="about.html">Über uns</a>
+        <a href="members.html" class="active">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt</a>
+        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="label reveal"><span class="dot"></span>Team-Verzeichnis</span>
+        <h1 class="reveal" style="--d:.05s">Unsere <em>Mitglieder</em></h1>
+        <p class="sub reveal" style="--d:.1s">Wer plant die Events, wer koordiniert die Großbauten und wer hält die Infrastruktur am Laufen? Hier ist unser Kernteam nach Rängen sortiert.</p>
+        <div class="hero-meta reveal" style="--d:.15s">
+          <div class="status-legend">
+            <span><i style="background:#10b981;box-shadow:0 0 8px #10b981"></i> Online</span>
+            <span><i style="background:#f59e0b"></i> Abwesend</span>
+            <span><i style="background:#ef4444"></i> Bitte nicht stören</span>
+            <span><i style="background:#4b5563"></i> Offline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <!-- Filter & Suche -->
+        <div class="toolbar reveal">
+          <div class="filter-pills" id="roleFilters" role="tablist" aria-label="Nach Rolle filtern">
+            <button class="pill active" data-role="all" type="button">Alle <span class="count">9</span></button>
+            <button class="pill" data-role="leader" type="button">Anführer <span class="count">1</span></button>
+            <button class="pill" data-role="deputy" type="button">Stellvertreter <span class="count">3</span></button>
+            <button class="pill" data-role="senior" type="button">Senior Koord. <span class="count">2</span></button>
+            <button class="pill" data-role="coord" type="button">Koordinatoren <span class="count">3</span></button>
+          </div>
+          <div class="search-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="memberSearch" class="search-input" placeholder="Mitglied oder Titel suchen..." autocomplete="off">
+          </div>
+        </div>
+
+        <div id="rosterContainer">
+          <!-- 1. Anführer -->
+          <div class="roster-group reveal" data-group="leader">
+            <div class="group-header">
+              <h2>Anführer</h2>
+              <span class="count-tag">Rang 01</span>
+            </div>
+            <div class="roster-grid">
+              <article class="card card-lift member-card" data-member role="leader" data-name="the_pandora07 gründer & visionär founder">
+                <div class="avatar-wrap">
+                  <img src="assets/members/the_pandora07.png" alt="The_Pandora07" data-user="The_Pandora07">
+                  <span class="status-dot offline" data-status="The_Pandora07" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">The_Pandora07</h3>
+                    <span class="member-role role-leader">Founder</span>
+                  </div>
+                  <div class="member-sub">Gründer &amp; Visionär</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="The_Pandora07" data-copy-label="Name The_Pandora07 kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/The_Pandora07" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 2. Stellvertreter -->
+          <div class="roster-group reveal" data-group="deputy">
+            <div class="group-header">
+              <h2>Stellvertreter</h2>
+              <span class="count-tag">Rang 02</span>
+            </div>
+            <div class="roster-grid">
+              <article class="card card-lift member-card" data-member role="deputy" data-name="skyfox2 architekt stellvertreter">
+                <div class="avatar-wrap">
+                  <img src="assets/members/skyfox2.png" alt="Skyfox2" data-user="Skyfox2">
+                  <span class="status-dot offline" data-status="Skyfox2" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">Skyfox2</h3>
+                    <span class="member-role role-deputy">Stellv.</span>
+                  </div>
+                  <div class="member-sub">Architekt</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="Skyfox2" data-copy-label="Name Skyfox2 kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/Skyfox2" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="card card-lift member-card" data-member role="deputy" data-name="herrplanet streber stellvertreter">
+                <div class="avatar-wrap">
+                  <img src="assets/members/herrplanet.png" alt="HerrPlanet" data-user="HerrPlanet">
+                  <span class="status-dot offline" data-status="HerrPlanet" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">HerrPlanet</h3>
+                    <span class="member-role role-deputy">Stellv.</span>
+                  </div>
+                  <div class="member-sub">Streber &amp; Technik</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="HerrPlanet" data-copy-label="Name HerrPlanet kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/HerrPlanet" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="card card-lift member-card" data-member role="deputy" data-name="mfb_kris liebhaber stellvertreter">
+                <div class="avatar-wrap">
+                  <img src="assets/members/mfb_kris.png" alt="MFB_Kris" data-user="MFB_Kris">
+                  <span class="status-dot offline" data-status="MFB_Kris" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">MFB_Kris</h3>
+                    <span class="member-role role-deputy">Stellv.</span>
+                  </div>
+                  <div class="member-sub">Liebhaber</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="MFB_Kris" data-copy-label="Name MFB_Kris kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/MFB_Kris" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 3. Senior Koordinatoren -->
+          <div class="roster-group reveal" data-group="senior">
+            <div class="group-header">
+              <h2>Senior Koordinatoren</h2>
+              <span class="count-tag">Rang 03</span>
+            </div>
+            <div class="roster-grid">
+              <article class="card card-lift member-card" data-member role="senior" data-name="alelx_ promille senior koordinator">
+                <div class="avatar-wrap">
+                  <img src="assets/members/alelx_.png" alt="Alelx_" data-user="Alelx_">
+                  <span class="status-dot offline" data-status="Alelx_" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">Alelx_</h3>
+                    <span class="member-role role-senior">Senior</span>
+                  </div>
+                  <div class="member-sub">Promille</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="Alelx_" data-copy-label="Name Alelx_ kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/Alelx_" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="card card-lift member-card" data-member role="senior" data-name="icerice9 malocher senior koordinator">
+                <div class="avatar-wrap">
+                  <img src="assets/members/icerice9.png" alt="Icerice9" data-user="Icerice9">
+                  <span class="status-dot offline" data-status="Icerice9" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">Icerice9</h3>
+                    <span class="member-role role-senior">Senior</span>
+                  </div>
+                  <div class="member-sub">Malocher</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="Icerice9" data-copy-label="Name Icerice9 kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/Icerice9" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 4. Koordinatoren -->
+          <div class="roster-group reveal" data-group="coord">
+            <div class="group-header">
+              <h2>Koordinatoren</h2>
+              <span class="count-tag">Rang 04</span>
+            </div>
+            <div class="roster-grid">
+              <article class="card card-lift member-card" data-member role="coord" data-name="spezikasten skywars koordinator">
+                <div class="avatar-wrap">
+                  <img src="assets/members/spezikasten.png" alt="SpeziKasten" data-user="SpeziKasten">
+                  <span class="status-dot offline" data-status="SpeziKasten" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">SpeziKasten</h3>
+                    <span class="member-role role-coord">Koord.</span>
+                  </div>
+                  <div class="member-sub">Skywars</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="SpeziKasten" data-copy-label="Name SpeziKasten kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/SpeziKasten" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="card card-lift member-card" data-member role="coord" data-name="shinoby_qp aktiver hase koordinator">
+                <div class="avatar-wrap">
+                  <img src="assets/members/shinoby_qp.png" alt="Shinoby_qp" data-user="Shinoby_qp">
+                  <span class="status-dot offline" data-status="Shinoby_qp" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">Shinoby_qp</h3>
+                    <span class="member-role role-coord">Koord.</span>
+                  </div>
+                  <div class="member-sub">Aktiver Hase</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="Shinoby_qp" data-copy-label="Name Shinoby_qp kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/Shinoby_qp" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="card card-lift member-card" data-member role="coord" data-name="justen187 ratte koordinator">
+                <div class="avatar-wrap">
+                  <img src="assets/members/justen187.png" alt="Justen187" data-user="Justen187">
+                  <span class="status-dot offline" data-status="Justen187" title="Status: Offline"></span>
+                </div>
+                <div class="member-info">
+                  <div class="member-top">
+                    <h3 class="member-name">Justen187</h3>
+                    <span class="member-role role-coord">Koord.</span>
+                  </div>
+                  <div class="member-sub">Ratte</div>
+                </div>
+                <div class="member-actions">
+                  <button class="icon-btn" type="button" data-copy="Justen187" data-copy-label="Name Justen187 kopiert" title="Minecraft-Name kopieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <a class="icon-btn" href="https://de.namemc.com/profile/Justen187" target="_blank" rel="noopener" title="NameMC Profil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          Kein Mitglied für diesen Filter gefunden.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand">
+        <img src="logo.png" alt="Astakrobaten Logo">
+        <div>
+          <span>Die Astakrobaten</span>
+          <small>© 2026 Community Projekt</small>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt &amp; Impressum</a>
+        <a href="astattack/astattack.html">Astattack Wiki</a>
+      </div>
+      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
+    </div>
+  </footer>
+
+  <script src="fx.js"></script>
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    /* Filter & Suche */
+    let activeRole = 'all';
+    const searchInput = $('#memberSearch');
+    const groups = $$('[data-group]');
+    const emptyState = $('#emptyState');
+
+    function filterRoster() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let totalVisible = 0;
+
+      groups.forEach(group => {
+        const gRole = group.dataset.group;
+        const roleMatch = activeRole === 'all' || activeRole === gRole;
+        const cards = $$('[data-member]', group);
+        let groupVisible = 0;
+
+        cards.forEach(card => {
+          const textMatch = !q || card.dataset.name.includes(q);
+          const show = roleMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) groupVisible++;
+        });
+
+        group.style.display = groupVisible > 0 ? '' : 'none';
+        totalVisible += groupVisible;
+      });
+
+      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+
+    $$('#roleFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#roleFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRole = btn.dataset.role;
+        filterRoster();
+      });
+    });
+    searchInput.addEventListener('input', filterRoster);
+
+    /* Discord Live-Status Integration */
+    function updateStatus() {
+      fetch('/status')
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          $$('[data-status]').forEach(el => {
+            const user = el.getAttribute('data-status');
+            const state = data[user] || 'offline';
+            el.className = 'status-dot ' + state;
+            el.title = 'Status: ' + state.toUpperCase();
+          });
+        })
+        .catch(() => {
+          $$('[data-status]').forEach(el => {
+            el.className = 'status-dot offline';
+          });
+        });
+    }
+    updateStatus();
+    setInterval(updateStatus, 8000);
+  })();
+  </script>
+</body>
+</html>

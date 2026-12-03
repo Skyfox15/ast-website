@@ -1,0 +1,13 @@
+{
+  "name": "wichteln",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}

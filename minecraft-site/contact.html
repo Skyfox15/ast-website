@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta name="description" content="Kontakt, Live-Server-Status & Impressum der Astakrobaten." />
+  <title>Die Astakrobaten — Kontakt &amp; Status</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astakrobaten.cc/contact.html">
+  <meta property="og:title" content="Die Astakrobaten — Kontakt &amp; Server-Status">
+  <meta property="og:description" content="Erreiche uns auf Discord oder prüfe den Live-Status von astakrobaten.cc.">
+  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    .contact-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .contact-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+    .contact-card p { color: var(--muted); font-size: .94rem; }
+    .contact-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .server-indicator {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,.03);
+    }
+    .server-indicator .led {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--muted);
+    }
+    .server-indicator.online { border-color: rgba(16,185,129,.4); color: #34d399; background: rgba(16,185,129,.08); }
+    .server-indicator.online .led { background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .server-indicator.offline { border-color: rgba(239,68,68,.35); color: #f87171; background: rgba(239,68,68,.08); }
+    .server-indicator.offline .led { background: #ef4444; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="brand" aria-label="Zur Startseite">
+          <img src="logo.png" alt="Astakrobaten Logo">
+          <span>Die Astakrobaten</span>
+        </a>
+        <div class="links">
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html">Mitglieder</a>
+          <a href="galerie.html">Galerie</a>
+          <a href="rules.html">Regeln</a>
+          <a href="contact.html" class="active">Kontakt</a>
+          <a href="astattack/astattack.html" class="nav-wiki">
+            <span>Astattack Wiki</span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="nav-right">
+          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
+            <span class="status-led"></span>
+            <span>astakrobaten.cc</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Start</a>
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html" class="active">Kontakt</a>
+        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="label reveal"><span class="dot"></span>Direkter Draht</span>
+        <h1 class="reveal" style="--d:.05s">Kontakt &amp; <em>Server-Status</em></h1>
+        <p class="sub reveal" style="--d:.1s">Alle offiziellen Kanäle der Astakrobaten, Live-Abfrage für unseren Minecraft-Server sowie rechtliche Angaben im Überblick.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Kanäle</span>
+            <h2>So erreichst du uns</h2>
+            <p>Der schnellste Weg für Bewerbungen, Event-Absprachen und Support führt über unseren Discord.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Discord -->
+          <article class="card contact-card">
+            <div>
+              <span class="label" style="margin-bottom:10px">01 / HAUPTKANAL</span>
+              <h3>Community Discord</h3>
+              <p>Treffpunkt für alle Mitglieder, Whitelist-Bewerbungen (<code>/bewerbung-astattack</code>) und Live-Talks.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Discord beitreten ↗</a>
+              <button class="btn btn-sm" type="button" data-copy="https://discord.gg/kXQ8Tdaytt" data-copy-label="Discord-Invite kopiert">Invite kopieren</button>
+            </div>
+          </article>
+
+          <!-- Server IPs -->
+          <article class="card contact-card">
+            <div>
+              <span class="label" style="margin-bottom:10px">02 / INGAME</span>
+              <h3>Minecraft Server-IPs</h3>
+              <p>Direktverbindung für unsere Events und den Survival-SMP (Java Edition).</p>
+            </div>
+            <div class="contact-actions">
+              <button class="btn btn-sm" type="button" data-copy="astakrobaten.cc" data-copy-label="Primäre IP kopiert">astakrobaten.cc</button>
+              <button class="btn btn-sm" type="button" data-copy="astakrobaten.de" data-copy-label="Alternative IP kopiert">astakrobaten.de</button>
+            </div>
+          </article>
+
+          <!-- Astattack Wiki & Welt-Download -->
+          <article class="card contact-card">
+            <div>
+              <span class="label" style="margin-bottom:10px">03 / ARCHIV &amp; DOKUMENTATION</span>
+              <h3>Astattack Wiki &amp; Welt-Download</h3>
+              <p>Season 4 ist beendet! Lade dir die komplette Server-Welt (4,62 GB) herunter oder lies alle Features im Wiki nach.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="astattack/Astattack-Welt.zip" download="Astattack-Welt.zip" class="btn btn-primary btn-sm">Welt-Download (4,62 GB) ↓</a>
+              <a href="astattack/astattack.html" class="btn btn-sm">Wiki &amp; Anleitung →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Netzwerk</span>
+            <h2>Live-Server-Status</h2>
+            <p>Echtzeit-Abfrage unseres Minecraft-Servers über öffentliche Status-Schnittstellen.</p>
+          </div>
+          <button class="btn btn-sm" id="refreshStatusBtn" type="button">Status aktualisieren ↻</button>
+        </div>
+
+        <div class="status-panel">
+          <div class="card reveal">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+              <div>
+                <h3 style="font-size:1.15rem;font-weight:600">Astattack SMP · Season 4 (Beendet)</h3>
+                <p style="font-size:13px;color:var(--muted)">Java Edition · Season 4 abgeschlossen · Welt-Download verfügbar</p>
+              </div>
+              <div class="server-indicator" id="statusBadge">
+                <span class="led"></span>
+                <span id="statusText">Prüfe...</span>
+              </div>
+            </div>
+
+            <div class="kv-list">
+              <div class="kv-row">
+                <span>Primäre Adresse</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <code>astakrobaten.cc</code>
+                  <button class="btn btn-sm" style="min-height:28px;padding:0 10px;font-size:12px" type="button" data-copy="astakrobaten.cc" data-copy-label="IP astakrobaten.cc kopiert">Kopieren</button>
+                </div>
+              </div>
+              <div class="kv-row">
+                <span>Alternative Adresse</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <code>astakrobaten.de</code>
+                  <button class="btn btn-sm" style="min-height:28px;padding:0 10px;font-size:12px" type="button" data-copy="astakrobaten.de" data-copy-label="IP astakrobaten.de kopiert">Kopieren</button>
+                </div>
+              </div>
+              <div class="kv-row">
+                <span>Aktive Spieler</span>
+                <strong id="playerCount">– / –</strong>
+              </div>
+              <div class="kv-row">
+                <span>Letzte Prüfung</span>
+                <span id="lastChecked" style="font-family:var(--mono);font-size:12.5px;color:var(--muted)">–</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal" style="--d:.08s;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+            <div>
+              <span class="label">Rechtliches</span>
+              <h3 style="font-size:1.15rem;font-weight:600;margin:8px 0 14px">Impressum &amp; Hinweise</h3>
+              <div class="kv-list">
+                <div class="kv-row">
+                  <span>Projekt</span>
+                  <strong>Die Astakrobaten</strong>
+                </div>
+                <div class="kv-row">
+                  <span>Vertreten durch</span>
+                  <strong>Skyfox2 (Deutschland)</strong>
+                </div>
+                <div class="kv-row">
+                  <span>Kontakt</span>
+                  <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Über offiziellen Discord ↗</a>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.55">
+              Inhaltlich verantwortlich gemäß § 55 Abs. 2 RStV. Dieses nicht-kommerzielle Community-Projekt steht in keiner offiziellen Verbindung zu Mojang Studios, Microsoft oder CastCrafter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand">
+        <img src="logo.png" alt="Astakrobaten Logo">
+        <div>
+          <span>Die Astakrobaten</span>
+          <small>© 2026 Community Projekt</small>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt &amp; Impressum</a>
+        <a href="astattack/astattack.html">Astattack Wiki</a>
+      </div>
+      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
+    </div>
+  </footer>
+
+  <script src="fx.js"></script>
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const badge = $('#statusBadge'), text = $('#statusText'), players = $('#playerCount'), checked = $('#lastChecked');
+
+    async function fetchServerStatus() {
+      text.textContent = 'Prüfe...';
+      try {
+        const res = await fetch('https://api.mcsrvstat.us/3/astakrobaten.cc');
+        const data = await res.json();
+        const now = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        checked.textContent = now + ' Uhr';
+
+        if (data && data.online) {
+          badge.className = 'server-indicator online';
+          text.textContent = 'Online';
+          players.textContent = `${data.players?.online ?? 0} / ${data.players?.max ?? '?'}`;
+        } else {
+          badge.className = 'server-indicator offline';
+          text.textContent = 'Offline / Wartung';
+          players.textContent = '0 Spieler';
+        }
+      } catch (e) {
+        badge.className = 'server-indicator offline';
+        text.textContent = 'Nicht erreichbar';
+        players.textContent = '–';
+      }
+    }
+
+    $('#refreshStatusBtn').addEventListener('click', fetchServerStatus);
+    fetchServerStatus();
+    setInterval(fetchServerStatus, 30000);
+  })();
+  </script>
+</body>
+</html>

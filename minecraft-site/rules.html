@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101012" />
+  <meta name="description" content="Regelwerk & Verhaltenskodex der Astakrobaten – Richtlinien für unseren Discord, CastCrafter-Events und den Astattack SMP." />
+  <title>Die Astakrobaten — Regeln</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astakrobaten.cc/rules.html">
+  <meta property="og:title" content="Die Astakrobaten — Regeln">
+  <meta property="og:description" content="Unser Regelwerk für ein faires Miteinander in Events und auf dem Astattack SMP.">
+  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    .report-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      background: var(--bg-elevated);
+    }
+    .report-box > div { max-width: 560px; }
+    .report-box h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 6px; }
+    .report-box p { color: var(--muted); font-size: .92rem; }
+
+    .mod-list { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+    .mod-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .92rem; color: var(--muted); line-height: 1.5;
+    }
+    .mod-list li strong { color: var(--text); font-weight: 500; }
+    .mod-tag {
+      font: 600 11px var(--mono); padding: 1px 6px; border-radius: 4px;
+      flex-shrink: 0; margin-top: 2px; border: 1px solid var(--border);
+    }
+    .mod-tag.ok { color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.08); }
+    .mod-tag.no { color: #ef4444; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.08); }
+
+    .sanction-step {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sanction-step .step-idx {
+      font: 600 11.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+    }
+    .sanction-step h3 { font-size: 1rem; font-weight: 600; color: var(--text); }
+    .sanction-step p { font-size: .9rem; color: var(--muted); }
+
+    .empty-rules {
+      display: none; text-align: center; padding: 36px 20px; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="brand" aria-label="Zur Startseite">
+          <img src="logo.png" alt="Astakrobaten Logo">
+          <span>Die Astakrobaten</span>
+        </a>
+        <div class="links">
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html">Mitglieder</a>
+          <a href="galerie.html">Galerie</a>
+          <a href="rules.html" class="active">Regeln</a>
+          <a href="contact.html">Kontakt</a>
+          <a href="astattack/astattack.html" class="nav-wiki">
+            <span>Astattack Wiki</span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="nav-right">
+          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
+            <span class="status-led"></span>
+            <span>astakrobaten.cc</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Start</a>
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html" class="active">Regeln</a>
+        <a href="contact.html">Kontakt</a>
+        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="label">01 / COMMUNITY-KODEX</span>
+        <h1>Klare Spielregeln.</h1>
+        <p class="sub">Bei uns zählen kreatives Chaos, ehrgeizige Großprojekte und Spaß – aber niemals auf Kosten anderer. Dieses Regelwerk gilt verbindlich auf unserem Discord, in allen CastCrafter-Events sowie auf dem Astattack SMP.</p>
+        <div class="hero-meta">
+          <span class="badge">14 Paragraphen</span>
+          <span class="badge">Gültig für Season 4 &amp; Events</span>
+          <a href="astattack/astattack.html#regeln" class="btn btn-sm">SMP-Regeln im Wiki öffnen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label">02 / PARAGRAPHEN</span>
+            <h2>Das vollständige Regelwerk</h2>
+            <p>Filtere nach Bereich oder durchsuche die Paragraphen direkt nach Stichworten wie PvP, Mods, Griefing oder Shops.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="ruleFilters" role="tablist" aria-label="Regel-Kategorien">
+            <button class="pill active" type="button" data-cat="all">Alle <span class="count">14</span></button>
+            <button class="pill" type="button" data-cat="allgemein">Allgemein &amp; Discord <span class="count">4</span></button>
+            <button class="pill" type="button" data-cat="smp">Astattack SMP <span class="count">4</span></button>
+            <button class="pill" type="button" data-cat="events">CC-Events &amp; Teams <span class="count">3</span></button>
+            <button class="pill" type="button" data-cat="technik">Technik, Mods &amp; Fairplay <span class="count">3</span></button>
+          </div>
+          <div class="search-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="ruleSearch" class="search-input" placeholder="Regel suchen (z. B. PvP, X-Ray, Shop)..." aria-label="Regeln durchsuchen">
+          </div>
+        </div>
+
+        <div class="rules-list" id="rulesList">
+          <!-- ALLGEMEIN & DISCORD -->
+          <article class="card rule-row" data-cat="allgemein">
+            <div class="rule-num">§01</div>
+            <div class="rule-body">
+              <h3>Respektvoller Umgang &amp; Community-Klima</h3>
+              <p>Beleidigungen, Rassismus, Sexismus, Mobbing, Hassrede oder gezieltes Provozieren sind im Ingame-Chat, im Discord und im Voice-Chat strikt untersagt. Wir treten nach außen als geschlossene Gruppe auf und gehen entsprechend respektvoll miteinander um.</p>
+            </div>
+            <span class="badge">Allgemein</span>
+          </article>
+
+          <article class="card rule-row" data-cat="allgemein">
+            <div class="rule-num">§02</div>
+            <div class="rule-body">
+              <h3>Ein Account pro Person (Keine Alt-Accounts)</h3>
+              <p>Jeder Spieler nutzt ausschließlich seinen registrierten Hauptaccount. Zweitaccounts zur Umgehung von Strafen, Home-Limits, Shop-Restriktionen oder als AFK-Lade-Accounts sind ohne ausdrückliche Team-Freigabe verboten.</p>
+            </div>
+            <span class="badge">Allgemein</span>
+          </article>
+
+          <article class="card rule-row" data-cat="allgemein">
+            <div class="rule-num">§03</div>
+            <div class="rule-body">
+              <h3>Mindestalter 14 Jahre &amp; Verifizierung</h3>
+              <p>Die Teilnahme an unserer Community und dem Astattack SMP ist ab 14 Jahren möglich. Ausnahmen können ausschließlich nach vorheriger Rücksprache durch die Leitung im Discord genehmigt werden.</p>
+            </div>
+            <span class="badge">Allgemein</span>
+          </article>
+
+          <article class="card rule-row" data-cat="allgemein">
+            <div class="rule-num">§04</div>
+            <div class="rule-body">
+              <h3>Voice-Chat, Soundboards &amp; Aufnahme-Rücksicht</h3>
+              <p>Im Simple Voice Chat und in den Discord-Kanälen sind Störgeräusche, übersteuerte Soundboards (Earrape) oder das Abspielen geschützter Musik in der Nähe von Streamern/Aufnehmenden untersagt. Wer aufnimmt oder streamt, wird respektiert.</p>
+            </div>
+            <span class="badge">Allgemein</span>
+          </article>
+
+          <!-- ASTATTACK SMP -->
+          <article class="card rule-row" data-cat="smp">
+            <div class="rule-num">§05</div>
+            <div class="rule-body">
+              <h3>Kein Griefing, Diebstahl oder fremde Kisten</h3>
+              <p>Fremde Bauwerke, Kisten, Fässer, Shulker-Boxen, Rüstungsständer, Villager und Farmen sind absolut tabu – auch wenn sie ungesichert sind. Versehentliche Schäden (z. B. durch Creeper) müssen sofort repariert oder per Schild und im Discord gemeldet werden.</p>
+            </div>
+            <span class="badge">Astattack SMP</span>
+          </article>
+
+          <article class="card rule-row" data-cat="smp">
+            <div class="rule-num">§06</div>
+            <div class="rule-body">
+              <h3>Bauabstände, Landschaftsbild &amp; Spawn-Zone</h3>
+              <p>Halte mindestens 100 Blöcke Abstand zu bestehenden Basen anderer Spieler, sofern ihr nicht gemeinsam baut. Fliegende Baumkronen, sinnlose 1×1-Türme, nicht abgebaute Gerüste oder verwüstete Küsten/Wüsten in der Hauptwelt sind zu vermeiden.</p>
+            </div>
+            <span class="badge">Astattack SMP</span>
+          </article>
+
+          <article class="card rule-row" data-cat="smp">
+            <div class="rule-num">§07</div>
+            <div class="rule-body">
+              <h3>PvP-Konsens, Todesfallen &amp; Haftung</h3>
+              <p>PvP ist nur mit Zustimmung aller Beteiligten über <code>/pvp</code> erlaubt. Tödliche Spielerfallen, TP-Trapping (<code>/tpa</code> in Gefahrenzonen), Spawn-Camping oder das absichtliche Anlocken von Mobs (Warden/Wither) in fremde Basen sind verboten. Wer <code>/pvp</code> selbst aktiviert hat, trägt das eigene Item-Risiko.</p>
+            </div>
+            <span class="badge">Astattack SMP</span>
+          </article>
+
+          <article class="card rule-row" data-cat="smp">
+            <div class="rule-num">§08</div>
+            <div class="rule-body">
+              <h3>Shopping District &amp; fairer Handel</h3>
+              <p>Shop-Flächen im Shopping District werden vorab über den Discord reserviert. Öffentliche Wege bleiben frei, inaktive oder komplett leere Bauruinen können nach Vorwarnung entfernt werden. Scamming, umbenannte Fake-Items oder manipulierte Shop-Kisten werden streng bestraft.</p>
+            </div>
+            <span class="badge">Astattack SMP</span>
+          </article>
+
+          <!-- CC-EVENTS & TEAMS -->
+          <article class="card rule-row" data-cat="events">
+            <div class="rule-num">§09</div>
+            <div class="rule-body">
+              <h3>Teamgeist &amp; Koordination in CastCrafter-Events</h3>
+              <p>In großen Community-Events (Civilization, State, BedWars, Creative-Events) treten wir als gemeinsame Fraktion auf. Den Einteilungen unserer Bau- und Event-Koordinatoren ist Folge zu leisten; Eigensabotage oder Alleingänge gegen das eigene Team sind untersagt.</p>
+            </div>
+            <span class="badge">CC-Events</span>
+          </article>
+
+          <article class="card rule-row" data-cat="events">
+            <div class="rule-num">§10</div>
+            <div class="rule-body">
+              <h3>Verbindlichkeit bei Event-Slots</h3>
+              <p>Viele Events haben streng limitierte Teilnehmerplätze. Wer sich für einen festen Slot oder eine Schicht anmeldet und verhindert ist, meldet sich rechtzeitig im Discord ab, damit Ersatzspieler nachrücken können.</p>
+            </div>
+            <span class="badge">CC-Events</span>
+          </article>
+
+          <article class="card rule-row" data-cat="events">
+            <div class="rule-num">§11</div>
+            <div class="rule-body">
+              <h3>Kein Stream-Sniping &amp; kein Metagaming</h3>
+              <p>Informationen aus laufenden Twitch-Streams (Positionen, geheime Tunnel, Ressourcen-Lager oder Angriffs-Pläne anderer Fraktionen) dürfen während eines Events weder genutzt noch im eigenen Voice-Channel weitergegeben werden.</p>
+            </div>
+            <span class="badge">CC-Events</span>
+          </article>
+
+          <!-- TECHNIK, MODS & FAIRPLAY -->
+          <article class="card rule-row" data-cat="technik">
+            <div class="rule-num">§12</div>
+            <div class="rule-body">
+              <h3>Verbot von Cheats, Hack-Clients &amp; Automatisierung</h3>
+              <p>Hacks (KillAura, Fly, Reach, Speed), X-Ray (Mod oder Resourcepack), Freecam zum Ausspähen von Höhlen/Basen, Baritone, Auto-Clicker, Hardware-Makros sowie Litematica-Printer führen ohne Vorwarnung zum permanenten Ausschluss.</p>
+            </div>
+            <span class="badge">Technik &amp; Fairplay</span>
+          </article>
+
+          <article class="card rule-row" data-cat="technik">
+            <div class="rule-num">§13</div>
+            <div class="rule-body">
+              <h3>Duplication-Glitches, Exploits &amp; Seed-Cracking</h3>
+              <p>Das Vervielfältigen von Items (Dupe-Bugs), das Ausnutzen von Plugin-Fehlern sowie das Auslesen oder Knacken des Welt-Seeds (SeedCracker) zum Finden von Strukturen und Erzen sind strikt verboten. Gefundene Bugs müssen sofort im Ticket gemeldet werden.</p>
+            </div>
+            <span class="badge">Technik &amp; Fairplay</span>
+          </article>
+
+          <article class="card rule-row" data-cat="technik">
+            <div class="rule-num">§14</div>
+            <div class="rule-body">
+              <h3>Server-Performance, Redstone &amp; Farm-Regeln</h3>
+              <p>Jeder Spieler achtet auf die Server-TPS. Dauerhaft laufende Redstone-Clocks ohne An-/Ausschalter, extrem dichte Entity-/Villager-Massen auf einem Block sowie absichtliche Lag-Maschinen sind verboten und werden vom Team im Notfall zurückgebaut.</p>
+            </div>
+            <span class="badge">Technik &amp; Fairplay</span>
+          </article>
+        </div>
+
+        <div class="empty-rules" id="emptyRules">
+          Keine Regel für diesen Suchbegriff gefunden.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label">03 / CLIENT-MODIFIKATIONEN</span>
+            <h2>Erlaubte &amp; verbotene Mods</h2>
+            <p>Damit auf dem Astattack SMP und in Events gleiche Chancen herrschen, gilt folgende Übersicht für Client-Mods.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="label">Erlaubte Mods (Whitelist)</span>
+            <h3 style="margin-top:6px;font-size:1.1rem">Komfort, Performance &amp; Optik</h3>
+            <ul class="mod-list">
+              <li><span class="mod-tag ok">OK</span><div><strong>Performance &amp; Grafik:</strong> Sodium, Lithium, FerriteCore, Iris Shaders, Optifine, Bobby / Distant Horizons.</div></li>
+              <li><span class="mod-tag ok">OK</span><div><strong>Kommunikation &amp; Emotes:</strong> Simple Voice Chat (auf dem SMP empfohlen), Emotecraft.</div></li>
+              <li><span class="mod-tag ok">OK</span><div><strong>Bau-Hilfen (nur Anzeige):</strong> Litematica (Hologramm-Overlay &amp; Materialliste erlaubt – <em>kein</em> Auto-Printer).</div></li>
+              <li><span class="mod-tag ok">OK</span><div><strong>HUD &amp; Quality-of-Life:</strong> AppleSkin, ShulkerBoxTooltip, Zoom-Mods, Fullbright / Gamma-Packs,jei/REI/EMI.</div></li>
+              <li><span class="mod-tag ok">OK</span><div><strong>Minimap (Fair-Play-Modus):</strong> Xaero’s Minimap / JourneyMap, sofern Höhlen-Radar und Spieler-/Entity-Radar deaktiviert sind.</div></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="label">Verbotene Mods (Blacklist)</span>
+            <h3 style="margin-top:6px;font-size:1.1rem">Unfaire Vorteile &amp; Automatisierung</h3>
+            <ul class="mod-list">
+              <li><span class="mod-tag no">BAN</span><div><strong>X-Ray &amp; ESP:</strong> Jegliche X-Ray-Mods, transparente Texturenpacks, Block-/Chest-ESP und Spieler-Tracer.</div></li>
+              <li><span class="mod-tag no">BAN</span><div><strong>Freecam &amp; Scouting:</strong> Freecam, Tweakeroo-Freecam oder ReplayMod zum Durchfliegen von Wänden, Basen und unbekannten Höhlen.</div></li>
+              <li><span class="mod-tag no">BAN</span><div><strong>Bots &amp; Auto-Build:</strong> Baritone, Litematica-Printer, Schematica-AutoPlace, Auto-Fish, Auto-Clicker und Makro-Tasten.</div></li>
+              <li><span class="mod-tag no">BAN</span><div><strong>Kampf- &amp; Bewegungs-Cheats:</strong> KillAura, AimAssist, Auto-Totem, Crystal-Aura, Fly, Speed, NoFall, Inventory-Walk.</div></li>
+              <li><span class="mod-tag no">BAN</span><div><strong>Welt-Analyse:</strong> SeedCracker, OreSim oder Tools zum Berechnen von Koordinaten anhand von Terrain/Bedrock.</div></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label">04 / DURCHSETZUNG</span>
+            <h2>Sanktionsstufen &amp; Support</h2>
+            <p>Unsere Leitung und Koordinatoren bewerten Verstöße sachlich anhand von Logs, CoreProtect-Daten und eingereichten Clips.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:24px">
+          <article class="card sanction-step">
+            <span class="step-idx">Stufe 01 · Hinweis / Verwarnung</span>
+            <h3>Leichte Regelverstöße</h3>
+            <p>Bei unabsichtlichen Baufehlern, leichten Chat-Entgleisungen oder vergessenen Creeper-Löchern erfolgt ein klärendes Gespräch, eine Verwarnung sowie die Pflicht zur Reparatur.</p>
+          </article>
+
+          <article class="card sanction-step">
+            <span class="step-idx">Stufe 02 · Temp-Ban &amp; Rollback</span>
+            <h3>Mittlere oder wiederholte Verstöße</h3>
+            <p>Bei Diebstahl, unerlaubtem PvP, Trolling oder Missachtung einer Verwarnung wird ein temporärer Ausschluss (3 bis 14 Tage) verhängt und der Schaden per Rollback zurückgesetzt.</p>
+          </article>
+
+          <article class="card sanction-step">
+            <span class="step-idx">Stufe 03 · Permanenter Ausschluss</span>
+            <h3>Schwere Verstöße (Zero Tolerance)</h3>
+            <p>Bei Hack-Clients, X-Ray, massivem Griefing, Duplication-Exploits, Hassrede oder gezielter Event-Sabotage folgt der sofortige, permanente Bann von allen AST-Servern.</p>
+          </article>
+        </div>
+
+        <div class="card report-box">
+          <div>
+            <span class="label" style="margin-bottom:6px">Support &amp; Meldungen</span>
+            <h3>Regelverstoß beobachtet oder unsicher bei einer Mod?</h3>
+            <p>Bitte kläre Konflikte niemals im öffentlichen Ingame-Chat. Erstelle ein Ticket auf unserem Discord-Server und füge nach Möglichkeit Koordinaten, Zeitstempel sowie einen kurzen Video-Clip oder Screenshot bei.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="contact.html" class="btn btn-primary">Kontakt &amp; Discord</a>
+            <a href="members.html" class="btn">Leitung &amp; Koordinatoren</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand">
+        <img src="logo.png" alt="Astakrobaten Logo">
+        <div>
+          <span>Die Astakrobaten</span>
+          <small>© 2026 Community Projekt</small>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt &amp; Impressum</a>
+        <a href="astattack/astattack.html">Astattack Wiki</a>
+      </div>
+      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
+    </div>
+  </footer>
+
+  <script src="fx.js"></script>
+  <script>
+    (() => {
+      const pills = [...document.querySelectorAll('#ruleFilters .pill')];
+      const rows = [...document.querySelectorAll('#rulesList .rule-row')];
+      const search = document.getElementById('ruleSearch');
+      const empty = document.getElementById('emptyRules');
+      let currentCat = 'all';
+
+      const filterRules = () => {
+        const q = (search.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+          const matchCat = currentCat === 'all' || row.dataset.cat === currentCat;
+          const matchText = !q || row.textContent.toLowerCase().includes(q);
+          const show = matchCat && matchText;
+          row.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        empty.style.display = visibleCount === 0 ? 'block' : 'none';
+      };
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentCat = pill.dataset.cat;
+          filterRules();
+        });
+      });
+
+      search.addEventListener('input', filterRules);
+    })();
+  </script>
+</body>
+</html>

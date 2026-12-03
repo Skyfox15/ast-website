@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e11" />
+  <meta name="description" content="Event-Galerie der Astakrobaten – 36 Highlights aus 12 legendären CastCrafter- und Community-Events." />
+  <title>Die Astakrobaten — Galerie</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astakrobaten.cc/galerie.html">
+  <meta property="og:title" content="Die Astakrobaten — Event-Galerie">
+  <meta property="og:description" content="Ein Rückblick auf unsere chaotischsten, kreativsten und legendärsten Minecraft-Momente.">
+  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    .event-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; width: 100%;
+    }
+    .event-tabs .pill { white-space: nowrap; }
+
+    .event-section { margin-bottom: 48px; }
+    .event-section:last-of-type { margin-bottom: 0; }
+    .event-header {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .event-header h2 {
+      font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .event-header .event-idx {
+      font: 500 11.5px var(--mono); color: var(--muted);
+      padding: 2px 6px; border-radius: 4px; background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .event-header small { font: 500 12px var(--mono); color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="brand" aria-label="Zur Startseite">
+          <img src="logo.png" alt="Astakrobaten Logo">
+          <span>Die Astakrobaten</span>
+        </a>
+        <div class="links">
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html">Mitglieder</a>
+          <a href="galerie.html" class="active">Galerie</a>
+          <a href="rules.html">Regeln</a>
+          <a href="contact.html">Kontakt</a>
+          <a href="astattack/astattack.html" class="nav-wiki">
+            <span>Astattack Wiki</span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="nav-right">
+          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
+            <span class="status-led"></span>
+            <span>astakrobaten.cc</span>
+          </button>
+          <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Start</a>
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html" class="active">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt</a>
+        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="label reveal"><span class="dot"></span>Event-Archiv</span>
+        <h1 class="reveal" style="--d:.05s">Unsere <em>Event-Galerie</em></h1>
+        <p class="sub reveal" style="--d:.1s">48 festgehaltene Momente aus 16 großen Events – chronologisch vom neuesten Projekt bis zu den ersten Tagen sortiert.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <!-- Toolbar: Filter + Suche + Sortierung -->
+        <div class="toolbar reveal" style="gap:14px">
+          <div class="event-tabs" id="eventFilterBar" role="tablist" aria-label="Nach Event filtern">
+            <button class="pill active" data-event="all" type="button">Alle Events <span class="count">36</span></button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center">
+            <div class="search-wrap">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="gallerySearch" class="search-input" placeholder="Titel oder Event suchen..." autocomplete="off">
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn btn-sm" id="sortToggle" type="button" title="Reihenfolge umkehren">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+                <span id="sortLabel">Neueste zuerst</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="galleryContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <div class="lightbox-inner">
+      <div class="lightbox-stage">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lightbox-bar">
+        <div>
+          <span class="badge badge-accent" id="lbEvent" style="margin-bottom:4px">Event</span>
+          <div id="lbCaption" style="font-weight:600;font-size:15px">Titel</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="lbCounter" style="font:500 12px var(--mono);color:var(--muted);margin-right:6px">1 / 36</span>
+          <button class="lb-btn" id="lbPrev" type="button" aria-label="Vorheriges Bild">←</button>
+          <button class="lb-btn" id="lbNext" type="button" aria-label="Nächstes Bild">→</button>
+          <button class="lb-btn" id="lbClose" type="button" aria-label="Schließen">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand">
+        <img src="logo.png" alt="Astakrobaten Logo">
+        <div>
+          <span>Die Astakrobaten</span>
+          <small>© 2026 Community Projekt</small>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="about.html">Über uns</a>
+        <a href="members.html">Mitglieder</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="rules.html">Regeln</a>
+        <a href="contact.html">Kontakt &amp; Impressum</a>
+        <a href="astattack/astattack.html">Astattack Wiki</a>
+      </div>
+      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
+    </div>
+  </footer>
+
+  <script src="fx.js"></script>
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    /* Chronologisch sortiert (1 = Ursprung bis 15 = Aktuell) */
+    const EVENTS = [
+      {
+        id: 'zivilisation', order: 1, title: 'Zivilisation',
+        items: [
+          { src: 'assets/gallery/01-zivilisation-1.png', caption: 'Der erste Wither' },
+          { src: 'assets/gallery/01-zivilisation-2.jpg', caption: 'Aufbau der ersten Strukturen' },
+          { src: 'assets/gallery/01-zivilisation-3.jpg', caption: 'man Malte!' }
+        ]
+      },
+      {
+        id: 'ameisenglas', order: 2, title: 'Ameisenglas',
+        items: [
+          { src: 'assets/gallery/02-ameisenglas-1.png', caption: 'Chaos trifft Struktur' },
+          { src: 'assets/gallery/02-ameisenglas-2.png', caption: 'Alle arbeiten zusammen' },
+          { src: 'assets/gallery/02-ameisenglas-3.png', caption: 'Für Mehlbach!' }
+        ]
+      },
+      {
+        id: 'tiltedworld', order: 3, title: 'Tilted World',
+        items: [
+          { src: 'assets/gallery/03-tiltedworld-1.jpg', caption: 'Alles schräg' },
+          { src: 'assets/gallery/03-tiltedworld-2.jpg', caption: 'Nichts bleibt wie es war' },
+          { src: 'assets/gallery/03-tiltedworld-3.png', caption: 'Teamwork' }
+        ]
+      },
+      {
+        id: 'baulimit', order: 4, title: 'Unendliches Baulimit',
+        items: [
+          { src: 'assets/gallery/04-baulimit-1.png', caption: 'Hoch hinaus' },
+          { src: 'assets/gallery/04-baulimit-2.jpg', caption: 'Keine Grenzen' },
+          { src: 'assets/gallery/04-baulimit-3.png', caption: 'Justen liebts!' }
+        ]
+      },
+      {
+        id: 'creative7', order: 5, title: '7 Tage Creative',
+        items: [
+          { src: 'assets/gallery/05-creative7-1.png', caption: 'Sieben Tage purer Wahnsinn' },
+          { src: 'assets/gallery/05-creative7-2.png', caption: 'Kein Rauchen!' },
+          { src: 'assets/gallery/05-creative7-3.jpg', caption: 'Größter Wahnsinn!' }
+        ]
+      },
+      {
+        id: 'astattack1', order: 6, title: 'Astattack',
+        items: [
+          { src: 'assets/gallery/06-astattack-1.jpg', caption: 'Explosionen pur' },
+          { src: 'assets/gallery/06-astattack-2.png', caption: 'Eskalation total' },
+          { src: 'assets/gallery/06-astattack-3.png', caption: 'Chaos maximal' }
+        ]
+      },
+      {
+        id: 'onlynether', order: 7, title: 'Only Nether',
+        items: [
+          { src: 'assets/gallery/07-onlynether-1.png', caption: 'Hölle auf Erden' },
+          { src: 'assets/gallery/07-onlynether-2.png', caption: 'Überleben unmöglich' },
+          { src: 'assets/gallery/07-onlynether-3.png', caption: 'Nur Nether' }
+        ]
+      },
+      {
+        id: 'wuerfel', order: 8, title: 'CA Würfel Bau',
+        items: [
+          { src: 'assets/gallery/08-wuerfel-1.png', caption: 'Kreative Würfel' },
+          { src: 'assets/gallery/08-wuerfel-2.png', caption: 'Architektur in Würfeln' },
+          { src: 'assets/gallery/08-wuerfel-3.png', caption: 'Pixelperfektion' }
+        ]
+      },
+      {
+        id: 'gommereplace', order: 9, title: 'Gomme r/Place',
+        items: [
+          { src: 'assets/gallery/09-gommereplace-1.png', caption: 'Pixelkunst pur' },
+          { src: 'assets/gallery/09-gommereplace-2.jpg', caption: 'Block für Block' },
+          { src: 'assets/gallery/09-gommereplace-3.jpg', caption: 'Gemeinschaftswerk' }
+        ]
+      },
+      {
+        id: 'endevent', order: 10, title: 'End Event',
+        items: [
+          { src: 'assets/gallery/10-endevent-1.jpg', caption: 'Der letzte Akt' },
+          { src: 'assets/gallery/10-endevent-2.png', caption: 'Ende der Geschichte' },
+          { src: 'assets/gallery/10-endevent-3.png', caption: 'Finaler Showdown' }
+        ]
+      },
+      {
+        id: 'randomizer', order: 11, title: 'Randomizer Welt',
+        items: [
+          { src: 'assets/gallery/11-randomizer-1.jpg', caption: 'Alles random' },
+          { src: 'assets/gallery/11-randomizer-2.jpg', caption: 'Die Kopie' },
+          { src: 'assets/gallery/11-randomizer-3.jpg', caption: 'Maltes Meisterwerk' }
+        ]
+      },
+      {
+        id: 'wueste', order: 12, title: 'Wüsten Event',
+        items: [
+          { src: 'assets/gallery/12-wueste-1.jpg', caption: 'Gruppenbild' },
+          { src: 'assets/gallery/12-wueste-2.jpg', caption: 'Dorf nimmt Form an' },
+          { src: 'assets/gallery/12-wueste-3.jpg', caption: 'Fertiges Dorf' }
+        ]
+      },
+      {
+        id: 'cup', order: 13, title: 'Allianz Creator Cup',
+        items: [
+          { src: 'assets/gallery/13-creatorcup-1.jpg', caption: 'Die Gruppe' },
+          { src: 'assets/gallery/13-creatorcup-2.jpg', caption: 'Gewinner!' },
+          { src: 'assets/gallery/13-creatorcup-3.jpg', caption: 'Kevin?' }
+        ]
+      },
+      {
+        id: 'astattack3', order: 14, title: 'Astattack 3',
+        items: [
+          { src: 'assets/gallery/14-astattack3-1.png', caption: 'Cheffe auf Baustelle!' },
+          { src: 'assets/gallery/14-astattack3-2.jpg', caption: 'Die ganze Truppe' },
+          { src: 'assets/gallery/14-astattack3-3.jpg', caption: 'Die Sitz-Gang' }
+        ]
+      },
+      {
+        id: 'oneblock', order: 15, title: 'One Block',
+        items: [
+          { src: 'assets/gallery/15-oneblock-1.jpg', caption: 'Die Truppe' },
+          { src: 'assets/gallery/15-oneblock-2.jpg', caption: 'Planung' },
+          { src: 'assets/gallery/15-oneblock-3.jpg', caption: 'Die fertige Base!' }
+        ]
+      },
+      {
+        id: 'creative3', order: 16, title: 'Creative Event 3.0',
+        items: [
+          { src: 'assets/gallery/16-creative3-1.jpg', caption: 'Unsere Häuserzeile' },
+          { src: 'assets/gallery/16-creative3-2.jpg', caption: 'Park & See bei Nacht' },
+          { src: 'assets/gallery/16-creative3-3.png', caption: 'Die Crew vor Kamilles Honig-Höhle' }
+        ]
+      }
+    ];
+
+    let activeEvent = 'all';
+    let newestFirst = true;
+    let searchQuery = '';
+    let visibleFlat = [];
+
+    const filterBar = $('#eventFilterBar');
+    const container = $('#galleryContainer');
+
+    /* Filter-Buttons aufbauen */
+    const totalPhotos = EVENTS.reduce((acc, e) => acc + e.items.length, 0);
+    filterBar.innerHTML = `<button class="pill active" data-event="all" type="button">Alle Events <span class="count">${totalPhotos}</span></button>` +
+      [...EVENTS].reverse().map(ev =>
+        `<button class="pill" data-event="${ev.id}" type="button">${ev.title} <span class="count">${ev.items.length}</span></button>`
+      ).join('');
+
+    filterBar.addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      $$('.pill', filterBar).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeEvent = btn.dataset.event;
+      renderGallery();
+    });
+
+    $('#gallerySearch').addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderGallery();
+    });
+
+    $('#sortToggle').addEventListener('click', () => {
+      newestFirst = !newestFirst;
+      $('#sortLabel').textContent = newestFirst ? 'Neueste zuerst' : 'Chronologisch (Start → Heute)';
+      renderGallery();
+    });
+
+    function renderGallery() {
+      const ordered = [...EVENTS].sort((a, b) => newestFirst ? b.order - a.order : a.order - b.order);
+      visibleFlat = [];
+      let html = '';
+
+      ordered.forEach(ev => {
+        if (activeEvent !== 'all' && activeEvent !== ev.id) return;
+        const matchedItems = ev.items.filter(it =>
+          !searchQuery ||
+          it.caption.toLowerCase().includes(searchQuery) ||
+          ev.title.toLowerCase().includes(searchQuery)
+        );
+        if (!matchedItems.length) return;
+
+        const num = String(ev.order).padStart(2, '0');
+        html += `<div class="event-section">
+          <div class="event-header">
+            <h2><span class="event-idx">#${num}</span> ${ev.title}</h2>
+            <small>${matchedItems.length} Aufnahmen</small>
+          </div>
+          <div class="gallery-grid">`;
+
+        matchedItems.forEach(it => {
+          const flatIndex = visibleFlat.length;
+          visibleFlat.push({ ...it, eventTitle: ev.title });
+          html += `<article class="card card-lift gallery-item" data-idx="${flatIndex}" tabindex="0" role="button" aria-label="${ev.title}: ${it.caption}">
+            <div class="gallery-thumb">
+              <span class="gallery-tag">${ev.title}</span>
+              <img src="${it.src}" alt="${it.caption}" loading="lazy">
+            </div>
+            <div class="gallery-meta">
+              <span class="gallery-title">${it.caption}</span>
+              <span class="gallery-zoom">Vergrößern ↗</span>
+            </div>
+          </article>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      if (!html) {
+        html = `<div style="padding:48px 24px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:var(--radius)">Keine Aufnahmen für diese Suche gefunden.</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    renderGallery();
+
+    /* Lightbox Steuerung */
+    const lb = $('#lightbox'), lbImg = $('#lbImg'), lbEvent = $('#lbEvent'), lbCaption = $('#lbCaption'), lbCounter = $('#lbCounter');
+    let curIdx = 0;
+
+    function openLightbox(idx) {
+      if (!visibleFlat.length) return;
+      curIdx = (idx + visibleFlat.length) % visibleFlat.length;
+      const item = visibleFlat[curIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.caption;
+      lbEvent.textContent = item.eventTitle;
+      lbCaption.textContent = item.caption;
+      lbCounter.textContent = `${curIdx + 1} / ${visibleFlat.length}`;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() { lb.classList.remove('open'); }
+
+    container.addEventListener('click', e => {
+      const card = e.target.closest('.gallery-item');
+      if (card) openLightbox(parseInt(card.dataset.idx, 10));
+    });
+    container.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.gallery-item');
+        if (card) { e.preventDefault(); openLightbox(parseInt(card.dataset.idx, 10)); }
+      }
+    });
+
+    $('#lbPrev').addEventListener('click', () => openLightbox(curIdx - 1));
+    $('#lbNext').addEventListener('click', () => openLightbox(curIdx + 1));
+    $('#lbClose').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(curIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(curIdx + 1);
+    });
+  })();
+  </script>
+</body>
+</html>

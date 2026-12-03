@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets & Environment
+.env
+.env.*
+download
+
+# Große Welt-Downloads (> 100 MB GitHub-Limit)
+minecraft-site/astattack/Astattack-Welt.zip
+*.zip
+
+# Laufzeit-Daten
+wichteln/data.json
+wichteln/db.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
