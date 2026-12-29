@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /status
+
+Sitemap: https://astakrobaten.cc/sitemap.xml

@@ -3,98 +3,405 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0d12" />
-  <meta name="description" content="Die Astakrobaten – Chaos, CastCrafter-Events & Arcade-Spaß in der Minecraft-Community." />
-  <title>Die Astakrobaten — CC-Events</title>
+  <meta name="theme-color" content="#0c0c0c" />
+  <meta name="description" content="Die Astakrobaten – Offizielle Website der CastCrafter Event-Community. Minecraft-Server astakrobaten.cc, eigene Events, Astattack Season 4 Welt-Download &amp; Discord." />
+  <title>Die Astakrobaten – Minecraft Event-Community &amp; astakrobaten.cc</title>
+  <link rel="canonical" href="https://astakrobaten.cc/" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
   <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
 
+  <meta property="og:site_name" content="Die Astakrobaten">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astakrobaten.cc/">
-  <meta property="og:title" content="Die Astakrobaten — CC-Events">
-  <meta property="og:description" content="Chaos, kreative Builds und epische CastCrafter-Events.">
-  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Die Astakrobaten – Minecraft Event-Community &amp; astakrobaten.cc">
+  <meta property="og:description" content="Offizielle Website der Astakrobaten: CastCrafter Event-Community, Server astakrobaten.cc &amp; Astattack Season 4 Welt-Download.">
+  <meta property="og:image" content="https://astakrobaten.cc/assets/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Die Astakrobaten",
+        "alternateName": ["Astakrobaten", "astakrobaten.cc"],
+        "url": "https://astakrobaten.cc/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Die Astakrobaten",
+        "url": "https://astakrobaten.cc/",
+        "logo": "https://astakrobaten.cc/logo.png",
+        "sameAs": ["https://discord.gg/kXQ8Tdaytt"]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" as="image" href="assets/gallery/15-oneblock-1.jpg">
+  <link rel="stylesheet" href="assets/fonts/dm-sans.css">
   <link rel="stylesheet" href="site.css">
 
   <style>
-    /* ---------- Startseiten-Spezifisch ---------- */
-    #hero { position: relative; padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 7vw, 80px); }
-    #hero h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.04; max-width: 14ch; margin-top: 12px; }
-    #hero h1 em { font-style: normal; color: var(--text); }
-    #hero .sub { color: var(--muted); font-size: clamp(1rem, 2vw, 1.12rem); max-width: 540px; margin: 18px 0 28px; }
-    .cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    @media (max-width: 520px) { .cta .btn { width: 100%; } }
-
-    .hero-stats {
-      margin-top: clamp(36px, 6vw, 56px); padding-top: 24px; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    /* ---------- 100svh Full-Bleed Hero (zentriert oben & unten) ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: clamp(110px, 15vh, 165px) 24px 42px;
+      overflow: hidden;
+      background: #0c0c0c;
     }
-    .hero-stat strong { display: block; font: 600 clamp(1.2rem, 2.4vw, 1.55rem) var(--mono); letter-spacing: -.02em; color: var(--text); }
-    .hero-stat span { font-size: 12.5px; color: var(--muted); }
-    @media (max-width: 680px) { .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 
-    .feature h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 6px; }
-    .feature p { color: var(--muted); font-size: .92rem; }
-    .feature-idx { font: 500 11.5px var(--mono); color: var(--muted); display: block; margin-bottom: 14px; }
-
-    /* ---------- Video ---------- */
-    .video-card { padding: 8px; }
-    .video { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #000; display: block; cursor: pointer; }
-    .video img.thumb { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75); transition: filter .2s; }
-    .video:hover img.thumb { filter: brightness(.6); }
-    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .play { position: absolute; inset: 0; display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: #0b0d11; pointer-events: none; }
-    .play span { width: 64px; height: 64px; border-radius: 8px; background: var(--text); display: grid; place-items: center; transition: transform .15s, background .15s; }
-    .video:hover .play span { transform: scale(1.05); background: #fff; }
-    .play svg { width: 32%; margin-left: 4%; }
-    .video-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 6px; flex-wrap: wrap; }
-    .video-bar span { font-size: 13px; color: var(--muted); }
-
-    /* ---------- Arcade ---------- */
-    .arcade { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: stretch; }
-    @media (max-width: 900px) { .arcade { grid-template-columns: 1fr; } }
-    .game-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .game-head h3 { font-size: 1.05rem; font-weight: 600; }
-    .game-wrap { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #080a0d; }
-    #gameCanvas { display: block; width: 100%; height: auto; aspect-ratio: 4/3; touch-action: none; outline: none; }
-    .overlay {
-      position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; cursor: pointer;
-      background: rgba(8,10,13,.85); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-      transition: opacity .25s, visibility .25s;
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.9s ease, transform 6.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
-    .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .overlay h4 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
-    .overlay p { color: var(--muted); font-size: 13px; }
-    .game-foot { margin-top: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .stats { display: flex; gap: 8px; }
-    .stat { font-size: 13px; color: var(--muted); padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); }
-    .stat b { color: var(--text); font-weight: 600; margin-left: 6px; font-variant-numeric: tabular-nums; }
-    .stat.pulse { animation: pop .5s; }
-    @keyframes pop { 50% { transform: scale(1.08); border-color: var(--accent); } }
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-    .dpad { display: none; margin: 16px auto 0; width: 176px; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .dpad button { height: 52px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; touch-action: manipulation; transition: background .15s, transform .1s, border-color .15s; }
-    .dpad button:active { background: rgba(var(--accent-rgb), .2); border-color: var(--accent); transform: scale(.94); }
-    .dpad .u { grid-column: 2; } .dpad .l { grid-column: 1; grid-row: 2; } .dpad .d { grid-column: 2; grid-row: 2; } .dpad .r { grid-column: 3; grid-row: 2; }
-    @media (hover: none) and (pointer: coarse) { .dpad { display: grid; } .desktop-only { display: none; } }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(12, 12, 12, 0.56) 0%, rgba(12, 12, 12, 0.14) 42%, rgba(12, 12, 12, 0.58) 80%, #0c0c0c 100%);
+      pointer-events: none;
+    }
 
-    .how { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-    .how h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 20px; }
-    .steps { list-style: none; display: grid; gap: 16px; counter-reset: s; }
-    .steps li { display: flex; gap: 14px; color: var(--muted); font-size: .95rem; counter-increment: s; }
-    .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .35); }
-    .tip { padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-    .tip small { display: block; margin-top: 4px; opacity: .55; }
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-top h1 {
+      font-size: clamp(2.8rem, 7.2vw, 5.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: #fff;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    .hero-top p {
+      margin-top: 14px;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 520px;
+    }
+    .hero-btns .btn {
+      flex: 1 1 210px;
+      min-height: 48px;
+      font-size: 14.5px;
+    }
+    .ip-btn { font-family: var(--mono); letter-spacing: -0.01em; }
+
+    .hero-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-scene-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(245, 246, 248, 0.82);
+    }
+    .hero-dc {
+      font-size: 13px;
+      color: rgba(245, 246, 248, 0.65);
+    }
+
+    .hero-pager { display: flex; align-items: center; gap: 8px; }
+    .hero-bar {
+      position: relative;
+      width: 30px;
+      height: 3px;
+      border-radius: 2px;
+      border: 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease;
+    }
+    .hero-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .hero-bar.active { width: 48px; }
+    .hero-bar.active::after { animation: barFill 7s linear forwards; }
+    @keyframes barFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* ---------- Server & Bewerbung (Open-Air Split) ---------- */
+    .split-band {
+      padding: clamp(72px, 9vw, 120px) 0;
+      background: var(--bg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(36px, 5vw, 80px);
+    }
+    .split-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .split-col + .split-col {
+      padding-left: clamp(32px, 5vw, 64px);
+      border-left: 1px solid var(--border);
+    }
+    .split-col h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+    .split-col p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+    .split-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- Astattack Season 4 Banner (Schloss rechts komplett frei sichtbar!) ---------- */
+    .castle-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: clamp(360px, 50vh, 480px);
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(28px, 4vw, 48px);
+      background:
+        linear-gradient(90deg, rgba(9, 10, 13, 0.9) 0%, rgba(9, 10, 13, 0.55) 42%, rgba(9, 10, 13, 0.08) 76%, rgba(9, 10, 13, 0) 100%),
+        linear-gradient(180deg, rgba(9, 10, 13, 0.05) 0%, rgba(9, 10, 13, 0.65) 100%),
+        url("assets/gallery/17-astattack4-1.jpg") 70% 42% / cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .castle-copy { max-width: 440px; }
+    .castle-copy h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .castle-copy p {
+      font-size: 0.98rem;
+      color: rgba(245, 246, 248, 0.8);
+      margin-bottom: 22px;
+    }
+
+    /* ---------- Event-Galerie & HD Video ---------- */
+    .media-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-soft);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+    }
+    .video-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .video-wrap:hover img { transform: scale(1.03); }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(9, 10, 13, 0.08) 0%, rgba(9, 10, 13, 0.55) 100%);
+    }
+    .video-play span {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius);
+      background: #ffffff;
+      color: #090a0d;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-wrap:hover .video-play span { transform: scale(1.08); }
+    .video-play svg { width: 22px; height: 22px; margin-left: 3px; }
+    .video-label {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      z-index: 2;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .showcase-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .shot {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-soft);
+      aspect-ratio: 16 / 10;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+    .shot.tall { aspect-ratio: auto; height: 100%; min-height: 220px; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .shot:hover img { transform: scale(1.04); }
+    .shot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(9, 10, 13, 0.86) 100%);
+      pointer-events: none;
+    }
+    .shot span {
+      position: absolute;
+      left: 16px;
+      bottom: 13px;
+      z-index: 2;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ---------- Kernteam (Köpfe scharf & groß ohne leeren Rand!) ---------- */
+    .team-row {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 14px;
+    }
+    .team-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      padding: 14px 8px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.16s ease, transform 0.18s ease, background 0.16s ease;
+    }
+    .team-mini:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+    .team-mini .mc-head-frame {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-soft);
+    }
+    .team-mini strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .team-mini small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: -5px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .split-grid { grid-template-columns: 1fr; gap: 40px; }
+      .split-col + .split-col { padding-left: 0; padding-top: 40px; border-left: 0; border-top: 1px solid var(--border); }
+      .media-bento { grid-template-columns: 1fr; }
+      .shot.tall { aspect-ratio: 16 / 9; }
+      .showcase-row { grid-template-columns: repeat(2, 1fr); }
+      .team-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .hero { min-height: 92svh; padding: 92px 16px 28px; }
+      .hero-top h1 { font-size: clamp(2.2rem, 10vw, 3.1rem); }
+      .hero-top p { font-size: 0.94rem; margin-top: 10px; }
+      .hero-bottom { gap: 16px; }
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .hero-btns .btn { width: 100%; flex: none; min-height: 46px; }
+      .hero-meta-line { gap: 10px 14px; }
+      .split-band { padding: 48px 0; }
+      .split-col h2 { font-size: 1.55rem; }
+      .split-actions { width: 100%; }
+      .split-actions .btn { flex: 1 1 auto; }
+      .castle-banner {
+        min-height: 320px;
+        padding: 24px 20px;
+        background:
+          linear-gradient(180deg, rgba(9, 10, 13, 0.15) 0%, rgba(9, 10, 13, 0.88) 72%, rgba(9, 10, 13, 0.96) 100%),
+          url("assets/gallery/17-astattack4-1.jpg") 68% 35% / cover no-repeat;
+      }
+      .castle-copy h2 { font-size: 1.65rem; }
+      .showcase-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .shot span { left: 10px; bottom: 9px; font-size: 12.5px; }
+      .team-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .team-mini { padding: 11px 6px; }
+      .team-mini .mc-head-frame { width: 38px; height: 38px; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="overlay-nav">
     <div class="container">
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="index.html" class="brand" aria-label="Zur Startseite">
@@ -108,16 +415,10 @@
           <a href="galerie.html">Galerie</a>
           <a href="rules.html">Regeln</a>
           <a href="contact.html">Kontakt</a>
-          <a href="astattack/astattack.html" class="nav-wiki">
-            <span>Astattack Wiki</span>
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+          <a href="astattack/astattack.html">Wiki</a>
         </div>
         <div class="nav-right">
-          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
-            <span class="status-led"></span>
-            <span>astakrobaten.cc</span>
-          </button>
+          <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" class="nav-cta">Discord</a>
           <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
         </div>
       </nav>
@@ -128,211 +429,246 @@
         <a href="galerie.html">Galerie</a>
         <a href="rules.html">Regeln</a>
         <a href="contact.html">Kontakt</a>
-        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+        <a href="astattack/astattack.html">Wiki</a>
+        <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener">Discord beitreten</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="hero">
-      <div class="container">
-        <span class="label reveal"><span class="dot"></span>CastCrafter Community</span>
-        <h1 class="reveal" style="--d:.06s">Die <em>Astakrobaten</em></h1>
-        <p class="sub reveal" style="--d:.12s">Chaos, kreative Großprojekte und legendäre CastCrafter-Events. Eine eingespielte Minecraft-Truppe seit den ersten Event-Tagen.</p>
-        <div class="cta reveal" style="--d:.18s">
-          <a href="astattack/Astattack-Welt.zip" download="Astattack-Welt.zip" class="btn btn-primary">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Astattack Welt-Download (4,62 GB)
-          </a>
-          <a href="galerie.html" class="btn">Event-Archiv (16 Events)</a>
-          <a href="astattack/astattack.html" class="btn">Astattack Wiki &amp; Anleitung</a>
-          <a href="#arcade" class="btn">Arcade spielen</a>
-        </div>
+    <!-- 1. FULL-BLEED 100SVH HERO (zentriert oben & unten) -->
+    <section class="hero" id="eventHero">
+      <div class="hero-slide active" style="background-image:url('assets/gallery/15-oneblock-1.jpg');background-position:center 48%"></div>
+      <div class="hero-slide" style="background-image:url('assets/gallery/14-astattack3-2.jpg');background-position:center 46%"></div>
+      <div class="hero-slide" style="background-image:url('assets/gallery/12-wueste-1.jpg');background-position:center 42%"></div>
+      <div class="hero-slide" style="background-image:url('assets/gallery/13-creatorcup-1.jpg');background-position:center 52%"></div>
+      <div class="hero-slide" style="background-image:url('assets/gallery/03-tiltedworld-1.jpg');background-position:center 44%"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
 
-        <div class="hero-stats reveal" style="--d:.24s">
-          <div class="hero-stat">
-            <strong>16</strong>
-            <span>Gespielte Großevents</span>
+      <div class="hero-top">
+        <h1>Die Astakrobaten</h1>
+        <p>CastCrafter Event-Community · Eigene Events &amp; Astattack</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-btns">
+          <button type="button" class="btn btn-primary ip-btn" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert">astakrobaten.cc</button>
+          <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" class="btn">Discord beitreten</a>
+        </div>
+        <div class="hero-meta-line">
+          <span class="hero-scene-name" id="heroSceneLabel">One Block</span>
+          <div class="hero-pager" aria-label="Hintergrund wählen">
+            <button class="hero-bar active" type="button" data-slide="0" aria-label="One Block"></button>
+            <button class="hero-bar" type="button" data-slide="1" aria-label="Astattack 3"></button>
+            <button class="hero-bar" type="button" data-slide="2" aria-label="Wüsten Event"></button>
+            <button class="hero-bar" type="button" data-slide="3" aria-label="Allianz Creator Cup"></button>
+            <button class="hero-bar" type="button" data-slide="4" aria-label="Tilted World"></button>
           </div>
-          <div class="hero-stat">
-            <strong>48</strong>
-            <span>Archivierte Event-Momente</span>
+          <span class="hero-dc" data-discord-live="full"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVER & BEWERBUNG (OPEN-AIR SPLIT) -->
+    <section class="split-band">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-col">
+            <div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+                <h2 style="margin-bottom:0">astakrobaten.cc</h2>
+                <span class="mc-live-pill" data-mc-live="short">Status wird geladen</span>
+              </div>
+              <p>Manchmal hosten wir eigene Events und unser berühmtes Astattack auf unserem Server. Alle Termine und Ankündigungen laufen über den Discord.</p>
+            </div>
+            <div class="split-actions">
+              <button type="button" class="btn btn-primary btn-sm ip-btn" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert">IP kopieren</button>
+              <a href="astattack/astattack.html" class="btn btn-sm">Server-Wiki</a>
+            </div>
           </div>
-          <div class="hero-stat">
-            <strong>Season 4</strong>
-            <span>Beendet · Welt als Download</span>
-          </div>
-          <div class="hero-stat">
-            <strong>4,62 GB</strong>
-            <span>Astattack-Welt.zip Archiv</span>
+
+          <div class="split-col">
+            <div>
+              <h2>Mitglied werden</h2>
+              <p>Um bei uns mitzuspielen und bei Events oder Astattack dabei zu sein, bewirb dich einfach im Discord mit <code>/bewerbung-mitglied</code>.</p>
+            </div>
+            <div class="split-actions">
+              <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Im Discord bewerben</a>
+              <button type="button" class="btn btn-sm ip-btn" data-copy="/bewerbung-mitglied" data-copy-label="/bewerbung-mitglied kopiert">/bewerbung-mitglied</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="about">
+    <!-- 3. ASTATTACK SEASON 4 SCHLOSS BANNER -->
+    <section style="padding-top: 0;">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label">Über uns</span>
-            <h2>Was uns ausmacht</h2>
-            <p>Drei Säulen, die unsere Community seit Beginn definieren.</p>
-          </div>
-          <a href="about.html" class="btn btn-sm">Mehr über uns →</a>
-        </div>
-        <div class="grid-3">
-          <article class="card feature">
-            <span class="feature-idx">01 / PROJEKTE</span>
-            <h3>Chaos &amp; Kreativität</h3>
-            <p>Spontane Megabuilds, verrückte Basen und koordiniertes Chaos. Bei uns zählt der gemeinsame Entwurf – nicht sterile Perfektion.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-idx">02 / EVENTS</span>
-            <h3>CastCrafter Events</h3>
-            <p>Ob Zivilisation, Tilted World, Only Nether oder Creator Cup – wo CastCrafter ein Event startet, stehen unsere Bauten.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-idx">03 / SERVER</span>
-            <h3>Eigener SMP: Astattack</h3>
-            <p>Season 4 unseres eigenen Survival-Servers ist abgeschlossen – die gesamte Welt mit allen Basen und dem Shopping District steht jetzt zum Download bereit.</p>
-          </article>
-        </div>
-
-        <div class="card reveal" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--bg-elevated)">
-          <div style="max-width:600px">
-            <span class="label" style="margin-bottom:6px">ASTATTACK SEASON 4 · ARCHIV</span>
-            <h3 style="font-size:1.08rem;font-weight:600;margin-bottom:4px">Astattack ist vorbei — lade dir die komplette Welt herunter</h3>
-            <p style="color:var(--muted);font-size:.92rem">Erkunde alle Bauwerke, den Spawn, den Shopping District und den Nether-Hub aus Season 4 im Singleplayer (Java Edition 26.3 · ca. 4,62 GB).</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a href="astattack/Astattack-Welt.zip" download="Astattack-Welt.zip" class="btn btn-primary">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              Astattack-Welt.zip (4,62 GB)
-            </a>
-            <a href="astattack/astattack.html" class="btn">Installations-Anleitung →</a>
+        <div class="castle-banner">
+          <div class="castle-copy">
+            <h2>Astattack Season 4</h2>
+            <p>Season 4 ist abgeschlossen. Lade dir die komplette Server-Welt (4,62 GB · Java Edition 26.3) für den Einzelspieler herunter.</p>
+            <div class="info-actions">
+              <a href="astattack/Astattack-Welt.zip" download="Astattack-Welt.zip" class="btn btn-primary">Welt herunterladen</a>
+              <a href="astattack/astattack.html#download" class="btn">Anleitung</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="events">
+    <!-- 4. VIDEO & 17 EVENTS -->
+    <section style="padding-top: 0;">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label">Highlight</span>
-            <h2>Letztes CastCrafter Event</h2>
-            <p>Schau dir unser neuestes Event-Highlight direkt im Stream-Rückblick an.</p>
+        <div class="section-head">
+          <h2>17 Events &amp; Rückblick</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="galerie.html?random=1" class="btn btn-sm">Zufallsbild</a>
+            <a href="galerie.html" class="btn btn-sm">Alle 51 Bilder</a>
           </div>
-          <a href="galerie.html" class="btn btn-sm">Alle Screenshots →</a>
         </div>
-        <div class="card video-card reveal">
-          <div class="video" id="video" role="button" tabindex="0" aria-label="CastCrafter Event-Video abspielen">
-            <img class="thumb" src="assets/video-thumb.jpg" alt="Vorschaubild des Event-Videos" loading="lazy">
-            <div class="play" aria-hidden="true">
+
+        <div class="media-bento">
+          <div class="video-wrap" id="video" role="button" tabindex="0" aria-label="Event-Video abspielen">
+            <img src="assets/video-thumb.jpg" alt="Letztes CastCrafter Event Video" loading="lazy">
+            <div class="video-play" aria-hidden="true">
               <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             </div>
+            <span class="video-label">Letztes CastCrafter Event (YouTube)</span>
           </div>
-          <div class="video-bar">
-            <span>CastCrafter Event-Highlight · Stream-Mitschnitt</span>
-            <a href="https://www.youtube.com/watch?v=w3pi2vsqqFI" target="_blank" rel="noopener" class="btn btn-sm">Auf YouTube ansehen ↗</a>
-          </div>
+
+          <a href="galerie.html?event=astattack4" class="shot tall">
+            <img src="assets/gallery/17-astattack4-1.jpg" alt="Astattack 4" loading="lazy">
+            <span>Astattack 4</span>
+          </a>
+        </div>
+
+        <div class="showcase-row">
+          <a href="galerie.html?event=creative3" class="shot">
+            <img src="assets/gallery/16-creative3-2.jpg" alt="Creative Event 3.0" loading="lazy">
+            <span>Creative Event 3.0</span>
+          </a>
+          <a href="galerie.html?event=oneblock" class="shot">
+            <img src="assets/gallery/15-oneblock-1.jpg" alt="One Block" loading="lazy">
+            <span>One Block</span>
+          </a>
+          <a href="galerie.html?event=cup" class="shot">
+            <img src="assets/gallery/13-creatorcup-2.jpg" alt="Allianz Creator Cup" loading="lazy">
+            <span>Allianz Creator Cup</span>
+          </a>
+          <a href="galerie.html?event=tiltedworld" class="shot">
+            <img src="assets/gallery/03-tiltedworld-1.jpg" alt="Tilted World" loading="lazy">
+            <span>Tilted World</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="arcade">
+    <!-- 5. DAS KERNTEAM -->
+    <section style="padding-top: 0;">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label">Mini-Game</span>
-            <h2>Arcade: Snake Classic</h2>
-            <p>Zeit überbrücken bis zum nächsten Server-Start.</p>
-          </div>
+        <div class="section-head">
+          <h2>Das Kernteam</h2>
+          <a href="members.html" class="btn btn-sm">Alle Mitglieder</a>
         </div>
 
-        <div class="arcade">
-          <div class="card reveal">
-            <div class="game-head">
-              <h3>Snake</h3>
-              <span class="badge">Klassiker</span>
-            </div>
-
-            <div class="game-wrap">
-              <canvas id="gameCanvas" width="480" height="360" tabindex="0" role="application" aria-label="Snake Spiel"></canvas>
-              <div class="overlay" id="overlay">
-                <div>
-                  <h4 id="ovTitle">Bereit?</h4>
-                  <p id="ovText"><span class="desktop-only"><kbd>SPACE</kbd> oder </span>tippen zum Starten</p>
-                  <p style="margin-top:6px;opacity:.65"><span class="desktop-only">Pfeiltasten / WASD · </span>Wischen oder D-Pad</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="dpad" id="dpad" aria-label="Steuerung">
-              <button class="u" data-dir="up" aria-label="Hoch">▲</button>
-              <button class="l" data-dir="left" aria-label="Links">◀</button>
-              <button class="d" data-dir="down" aria-label="Runter">▼</button>
-              <button class="r" data-dir="right" aria-label="Rechts">▶</button>
-            </div>
-
-            <div class="game-foot">
-              <div class="stats">
-                <div class="stat" id="scoreBox">Punkte<b id="score">0</b></div>
-                <div class="stat" id="hsBox">Highscore<b id="highscore">0</b></div>
-              </div>
-              <button class="btn btn-sm" id="restartBtn">Neustart</button>
-            </div>
-          </div>
-
-          <aside class="card how reveal" style="--d:.1s">
-            <div>
-              <h4>So funktioniert's</h4>
-              <ol class="steps">
-                <li><span>Drücke <kbd>Leertaste</kbd> oder tippe auf das Spielfeld zum Starten.</span></li>
-                <li><span>Steuere die Schlange mit <kbd>Pfeiltasten</kbd>, <kbd>WASD</kbd>, per Wischen oder mit dem D-Pad.</span></li>
-                <li><span>Sammle das Futter und vermeide Wände &amp; dich selbst. Mit jedem Punkt wirst du schneller.</span></li>
-                <li><span>Dein Highscore wird automatisch im Browser gespeichert.</span></li>
-              </ol>
-            </div>
-            <div class="tip">
-              Tipp: Doppelklick auf „Neustart" setzt deinen Highscore zurück.
-              <small>chaty mein Goat</small>
-            </div>
-          </aside>
+        <div class="team-row">
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/the_pandora07.png" alt="The_Pandora07" loading="lazy"></div>
+            <strong>The_Pandora07</strong>
+            <small>Gründer</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/skyfox2.png" alt="Skyfox2" loading="lazy"></div>
+            <strong>Skyfox2</strong>
+            <small>Stellv.</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/herrplanet.png" alt="HerrPlanet" loading="lazy"></div>
+            <strong>HerrPlanet</strong>
+            <small>Stellv.</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/mfb_kris.png" alt="MFB_Kris" loading="lazy"></div>
+            <strong>MFB_Kris</strong>
+            <small>Stellv.</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/alelx_.png" alt="Alelx_" loading="lazy"></div>
+            <strong>Alelx_</strong>
+            <small>Senior</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/icerice9.png" alt="Icerice9" loading="lazy"></div>
+            <strong>Icerice9</strong>
+            <small>Senior</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/spezikasten.png" alt="SpeziKasten" loading="lazy"></div>
+            <strong>SpeziKasten</strong>
+            <small>Koord.</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/shinoby_qp.png" alt="Shinoby_qp" loading="lazy"></div>
+            <strong>Shinoby_qp</strong>
+            <small>Koord.</small>
+          </a>
+          <a href="members.html" class="team-mini">
+            <div class="mc-head-frame"><img src="assets/members/justen187.png" alt="Justen187" loading="lazy"></div>
+            <strong>Justen187</strong>
+            <small>Koord.</small>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container foot">
-      <div class="brand">
-        <img src="logo.png" alt="Astakrobaten Logo">
-        <div>
-          <span>Die Astakrobaten</span>
-          <small>© 2026 Community Projekt</small>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a href="index.html" class="brand">
+            <img src="logo.png" alt="Astakrobaten Logo">
+            <span>Die Astakrobaten</span>
+          </a>
+          <p class="foot-desc">CastCrafter Event-Community, eigene Events und Astattack auf <code>astakrobaten.cc</code>.</p>
+          <div class="foot-server-row">
+            <button type="button" class="foot-ip-btn" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert">astakrobaten.cc</button>
+            <span class="mc-live-pill" data-mc-live="short">Status wird geladen</span>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h3>Seiten</h3>
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html">Mitglieder</a>
+          <a href="galerie.html">Galerie</a>
+        </div>
+        <div class="foot-col">
+          <h3>Server</h3>
+          <a href="astattack/astattack.html">Server-Wiki</a>
+          <a href="astattack/astattack.html#download">Season 4 Download</a>
+          <a href="rules.html">Regeln</a>
+          <a href="contact.html">Kontakt</a>
+        </div>
+        <div class="foot-col">
+          <h3>Community</h3>
+          <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener">Discord Server</a>
+          <a href="contact.html#impressum">Hinweis &amp; Kontakt</a>
+          <a href="contact.html#datenschutz">Datenschutz</a>
         </div>
       </div>
-      <div class="foot-links">
-        <a href="about.html">Über uns</a>
-        <a href="members.html">Mitglieder</a>
-        <a href="galerie.html">Galerie</a>
-        <a href="rules.html">Regeln</a>
-        <a href="contact.html">Kontakt &amp; Impressum</a>
-        <a href="astattack/astattack.html">Astattack Wiki</a>
+      <div class="foot-bottom">
+        <span>© 2026 Die Astakrobaten · astakrobaten.cc</span>
+        <span>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter.</span>
       </div>
-      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
     </div>
   </footer>
 
   <script src="fx.js"></script>
   <script>
   (() => {
-    const $ = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-    /* Video (funktioniert über http/https per Embed und lokal über file:// direkt auf YouTube) */
-    const videoEl = $('#video');
+    const videoEl = document.querySelector('#video');
     const playVideo = () => {
       if (location.protocol === 'file:') {
         window.open('https://www.youtube.com/watch?v=w3pi2vsqqFI', '_blank', 'noopener');
@@ -341,122 +677,39 @@
       videoEl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/w3pi2vsqqFI?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="CastCrafter Event Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     };
     videoEl.addEventListener('click', playVideo);
-    videoEl.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playVideo(); }
-    });
+    videoEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playVideo(); } });
 
-    /* Snake */
-    const cv = $('#gameCanvas'), ctx = cv.getContext('2d');
-    const overlay = $('#overlay'), scoreEl = $('#score'), hsEl = $('#highscore'), scoreBox = $('#scoreBox'), hsBox = $('#hsBox');
-    const COLS = 24, ROWS = 18, CELL = cv.width / COLS;
-    let snake, dir = { x: 1, y: 0 }, nextDir, food, score = 0, timer, running = false, frameId;
-    let highscore = 0;
-    try { highscore = parseInt(localStorage.getItem('aa_snake_highscore')) || 0; } catch (e) {}
-    hsEl.textContent = highscore;
+    const slides = [...document.querySelectorAll('.hero-slide')];
+    const bars = [...document.querySelectorAll('.hero-bar')];
+    const sceneLabel = document.querySelector('#heroSceneLabel');
+    const labels = ['One Block', 'Astattack 3', 'Wüsten Event', 'Allianz Creator Cup', 'Tilted World'];
+    let idx = 0, timer;
 
-    const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); };
-    const spawn = () => {
-      let f;
-      do { f = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) }; }
-      while (snake.some(s => s.x === f.x && s.y === f.y));
-      return f;
-    };
-    const tickMs = () => Math.max(65, 125 - score * 2);
-
-    function draw(t = 0) {
-      ctx.fillStyle = '#080a0d'; ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.strokeStyle = 'rgba(255,255,255,.035)'; ctx.lineWidth = 1;
-      for (let i = 1; i < COLS; i++) { ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, cv.height); ctx.stroke(); }
-      for (let i = 1; i < ROWS; i++) { ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(cv.width, i * CELL); ctx.stroke(); }
-      if (!snake) return;
-      const pulse = 3 + Math.sin(t / 200) * 1.2;
-      ctx.fillStyle = '#ff6b5e';
-      rr(food.x * CELL + pulse, food.y * CELL + pulse, CELL - pulse * 2, CELL - pulse * 2, 5);
-      snake.forEach((s, i) => {
-        ctx.fillStyle = i === 0 ? '#7dd3fc' : `rgba(56,189,248,${1 - (i / (snake.length + 6)) * .5})`;
-        rr(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2, i === 0 ? 7 : 5);
-        if (i === 0) {
-          ctx.fillStyle = '#080a0d';
-          const cx = s.x * CELL + CELL / 2, cy = s.y * CELL + CELL / 2, px = -dir.y * 4, py = dir.x * 4;
-          [1, -1].forEach(k => { ctx.beginPath(); ctx.arc(cx + dir.x * 3 + px * k, cy + dir.y * 3 + py * k, 1.8, 0, 6.283); ctx.fill(); });
+    const show = n => {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      bars.forEach((b, i) => {
+        b.classList.remove('active');
+        if (i === idx) {
+          void b.offsetWidth;
+          b.classList.add('active');
         }
       });
-    }
-    (function idle(t) { if (!running) draw(t); requestAnimationFrame(idle); })(0);
-    const renderLoop = t => { if (running) { draw(t); frameId = requestAnimationFrame(renderLoop); } };
-
-    function start() {
-      clearTimeout(timer); cancelAnimationFrame(frameId);
-      snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
-      dir = { x: 1, y: 0 }; nextDir = { ...dir };
-      score = 0; scoreEl.textContent = '0';
-      food = spawn(); running = true;
-      overlay.classList.add('hidden');
-      renderLoop(0);
-      timer = setTimeout(step, tickMs());
-    }
-    function step() {
-      if (!running) return;
-      dir = { ...nextDir };
-      const h = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      if (h.x < 0 || h.y < 0 || h.x >= COLS || h.y >= ROWS || snake.some(s => s.x === h.x && s.y === h.y)) return over();
-      snake.unshift(h);
-      if (h.x === food.x && h.y === food.y) {
-        score++; scoreEl.textContent = score;
-        scoreBox.classList.remove('pulse'); void scoreBox.offsetWidth; scoreBox.classList.add('pulse');
-        if (navigator.vibrate) navigator.vibrate(12);
-        food = spawn();
-      } else snake.pop();
-      timer = setTimeout(step, tickMs());
-    }
-    function over() {
-      running = false; cancelAnimationFrame(frameId);
-      let msg = `Game Over · ${score} Punkte`;
-      if (score > highscore) {
-        highscore = score; hsEl.textContent = score; msg = `Neuer Highscore: ${score}`;
-        hsBox.classList.remove('pulse'); void hsBox.offsetWidth; hsBox.classList.add('pulse');
-        try { localStorage.setItem('aa_snake_highscore', score); } catch (e) {}
-      }
-      if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
-      $('#ovTitle').textContent = msg;
-      $('#ovText').innerHTML = 'Tippen oder <kbd>SPACE</kbd> für eine neue Runde';
-      draw(0); overlay.classList.remove('hidden');
-    }
-    const turn = d => {
-      if (!running) return;
-      const m = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[d];
-      if (m[0] !== -dir.x || m[1] !== -dir.y) nextDir = { x: m[0], y: m[1] };
+      if (sceneLabel) sceneLabel.textContent = labels[idx] || '';
     };
-    const inView = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; };
+    const reset = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), 7000); };
 
-    addEventListener('keydown', e => {
-      const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
-      if (map[e.key] && (running || document.activeElement === cv)) { e.preventDefault(); turn(map[e.key]); }
-      else if (e.code === 'Space' && (document.activeElement === cv || (!running && inView(cv)))) { e.preventDefault(); if (!running) start(); }
-    });
-    overlay.addEventListener('click', () => { start(); cv.focus({ preventScroll: true }); });
-    $('#restartBtn').addEventListener('click', start);
-    $('#restartBtn').addEventListener('dblclick', e => {
-      e.preventDefault();
-      try { localStorage.removeItem('aa_snake_highscore'); } catch (err) {}
-      highscore = 0; hsEl.textContent = '0';
-      hsBox.classList.remove('pulse'); void hsBox.offsetWidth; hsBox.classList.add('pulse');
-    });
+    bars.forEach(b => b.addEventListener('click', () => { show(parseInt(b.dataset.slide, 10)); reset(); }));
 
-    let t0 = null;
-    cv.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY }; }, { passive: true });
-    cv.addEventListener('touchmove', e => {
-      if (!t0 || !running) return;
-      const t = e.touches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) > 22) {
-        turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
-        t0 = { x: t.clientX, y: t.clientY };
-      }
+    const hero = document.querySelector('#eventHero');
+    let startX = 0;
+    hero.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) { show(dx < 0 ? idx + 1 : idx - 1); reset(); }
     }, { passive: true });
-    $$('#dpad button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); turn(b.dataset.dir); }));
 
-    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && running) over(); }), { threshold: 0 }).observe($('.game-wrap'));
-    draw(0);
+    reset();
   })();
   </script>
 </body>

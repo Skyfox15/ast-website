@@ -1,115 +1,36 @@
-/* ==========================================================
-   Die Astakrobaten – Interaktions- & Übergangs-Skript (fx.js)
-   Scroll-Reveal, Seiten-/Tab-Wechsel, Sticky-Header & Clipboard
-   ========================================================== */
+/* Die Astakrobaten - Navigation, Clipboard, Discord- & Minecraft-Live-Status */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* 1. Sticky-Header Scroll-Zustand, Parallax & dezenter Scroll-Fortschritt */
+  /* 1. Sticky-Header Scroll-Zustand */
   const header = $('header');
-  let scrollTick = false;
-  const updateScroll = () => {
-    const y = window.scrollY || document.documentElement.scrollTop;
-    document.body.style.setProperty('--scroll-y', `${Math.min(y, 800)}px`);
-    if (header) {
-      header.classList.toggle('scrolled', y > 20);
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
-      header.style.setProperty('--scroll-progress', `${pct.toFixed(1)}%`);
-    }
-    scrollTick = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!scrollTick) {
-      requestAnimationFrame(updateScroll);
-      scrollTick = true;
-    }
-  }, { passive: true });
-  updateScroll();
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
-  /* 2. Scroll-Reveal für Sektionen & Karten beim Runterscrollen */
-  const setupScrollReveal = () => {
-    // Automatisch alle Sektionen nach dem Hero sowie .reveal-Elemente beobachten
-    $$('main > section:not(:first-child), .reveal').forEach(el => {
-      if (!el.classList.contains('reveal')) el.classList.add('reveal');
+  /* 2. Mobile Navigation */
+  const burger = $('#burger');
+  const menu = $('#mobileMenu');
+  if (burger && menu) {
+    const setMenu = open => {
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      menu.classList.toggle('open', open);
+      if (header) header.classList.toggle('menu-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
     });
+    window.addEventListener('resize', () => window.innerWidth > 960 && menu.classList.contains('open') && setMenu(false));
+  }
 
-    if (!('IntersectionObserver' in window)) {
-      $$('.reveal').forEach(el => el.classList.add('in-view'));
-      return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-
-    $$('.reveal').forEach(el => io.observe(el));
-  };
-  setupScrollReveal();
-
-  /* 3. Sanfter Übergang beim Wechsel zwischen den Haupt-Tabs (Navigation) */
-  document.addEventListener('click', e => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (
-      !href ||
-      href.startsWith('#') ||
-      href.startsWith('http') ||
-      href.startsWith('mailto:') ||
-      link.target === '_blank' ||
-      e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
-    ) return;
-
-    // Gleiche Seite nicht neu animieren
-    const currentFile = location.pathname.split('/').pop() || 'index.html';
-    if (href === currentFile) return;
-
-    e.preventDefault();
-    document.body.classList.add('page-leaving');
-    setTimeout(() => {
-      window.location.href = href;
-    }, 150);
-  });
-
-  // Falls man über den Zurück-Button des Browsers kommt (bfcache)
-  window.addEventListener('pageshow', () => {
-    document.body.classList.remove('page-leaving');
-  });
-
-  /* 4. Filter-Tab-Wechsel Animation (Mitglieder, Galerie, Regeln) */
-  const animateTabItems = (containerSelector) => {
-    const container = $(containerSelector);
-    if (!container) return;
-    const visibleItems = [...container.children].filter(
-      el => el.style.display !== 'none' && !el.hidden
-    );
-    visibleItems.forEach((el, idx) => {
-      el.classList.remove('tab-switch-item');
-      el.style.setProperty('--i', Math.min(idx, 14));
-      // Reflow erzwingen, damit die Animation bei jedem Tab-Wechsel sauber neu startet
-      void el.offsetWidth;
-      el.classList.add('tab-switch-item');
-    });
-  };
-
-  document.addEventListener('click', e => {
-    const tabBtn = e.target.closest('.pill, .ev-btn');
-    if (!tabBtn) return;
-    requestAnimationFrame(() => {
-      animateTabItems('#memberGrid');
-      animateTabItems('#galleryGrid');
-      animateTabItems('#rulesList');
-    });
-  });
-
-  /* 5. Toast Notification */
+  /* 3. Toast & Copy-to-Clipboard */
   let toastEl = $('#aaToast');
   if (!toastEl) {
     toastEl = document.createElement('div');
@@ -117,50 +38,127 @@
     toastEl.className = 'toast';
     toastEl.setAttribute('role', 'status');
     toastEl.setAttribute('aria-live', 'polite');
-    toastEl.innerHTML = '<span class="dot"></span><span id="aaToastMsg">Kopiert</span>';
+    toastEl.innerHTML = '<span id="aaToastMsg">Kopiert</span>';
     document.body.appendChild(toastEl);
   }
   let toastTimer;
-  window.showToast = (msg = 'In die Zwischenablage kopiert') => {
+  window.showToast = (msg = 'Kopiert') => {
     $('#aaToastMsg').textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
   };
 
-  /* 6. Copy-to-Clipboard */
   document.addEventListener('click', e => {
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
     const text = btn.getAttribute('data-copy');
     const label = btn.getAttribute('data-copy-label') || `${text} kopiert`;
     navigator.clipboard?.writeText(text).then(() => {
-      btn.classList.add('copied');
       window.showToast(label);
-      setTimeout(() => btn.classList.remove('copied'), 1500);
+      btn.classList.add('copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => btn.classList.remove('copied'), 1200);
     });
   });
 
-  /* 7. Mobile Navigation & Footer Back-to-Top */
-  const footLinks = $('.foot-links');
-  if (footLinks && !$('.back-top-btn', footLinks)) {
-    const topBtn = document.createElement('button');
-    topBtn.type = 'button';
-    topBtn.className = 'back-top-btn';
-    topBtn.innerHTML = '↑ Nach oben';
-    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    footLinks.appendChild(topBtn);
+  /* 4. Schnellsuche mit "/" auf Unterseiten mit Suchfeld */
+  const pageSearch = $('.search-input');
+  if (pageSearch) {
+    document.addEventListener('keydown', e => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        pageSearch.focus();
+      } else if (e.key === 'Escape' && document.activeElement === pageSearch) {
+        if (pageSearch.value) {
+          pageSearch.value = '';
+          pageSearch.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        pageSearch.blur();
+      }
+    });
   }
 
-  const burger = $('#burger'), menu = $('#mobileMenu');
-  if (burger && menu) {
-    const setMenu = open => {
-      burger.setAttribute('aria-expanded', open);
-      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-      menu.classList.toggle('open', open);
+  /* 5. Discord Live-Zahlen (ausschließlich über eigenen Server-Proxy, 5 Min. Cache) */
+  const discordNodes = $$('[data-discord-live]');
+  if (discordNodes.length && location.protocol !== 'file:') {
+    const applyCounts = (online, total) => {
+      if (!total) return;
+      discordNodes.forEach(el => {
+        const mode = el.getAttribute('data-discord-live');
+        el.textContent = mode === 'short' ? `${online} online` : `${online} online · ${total} Mitglieder`;
+      });
     };
-    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-    addEventListener('resize', () => innerWidth > 900 && setMenu(false));
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('ast_dc_counts') || 'null');
+      if (cached && Date.now() - cached.ts < 300000) {
+        applyCounts(cached.online, cached.total);
+      } else {
+        fetch('/api/discord-counts')
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(d => {
+            if (d && typeof d.total === 'number' && d.total > 0) {
+              const online = Number(d.online) || 0;
+              const total = Number(d.total) || 0;
+              sessionStorage.setItem('ast_dc_counts', JSON.stringify({ online, total, ts: Date.now() }));
+              applyCounts(online, total);
+            }
+          })
+          .catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  /* 6. Minecraft Live-Status für astakrobaten.cc (ausschließlich über eigenen Server-Proxy, 45s Cache) */
+  const mcNodes = $$('[data-mc-live]');
+  if (mcNodes.length) {
+    const applyMc = (data) => {
+      const online = Boolean(data && data.online);
+      const cur = Number(data?.players?.online) || 0;
+      const max = Number(data?.players?.max) || 0;
+      mcNodes.forEach(el => {
+        const mode = el.getAttribute('data-mc-live');
+        el.classList.toggle('is-online', online);
+        el.classList.toggle('is-offline', !online);
+        if (online) {
+          el.textContent = mode === 'short'
+            ? (max ? `Online · ${cur}/${max}` : `Online · ${cur}`)
+            : (max ? `Server online · ${cur} / ${max} Spieler` : `Server online · ${cur} Spieler`);
+        } else {
+          el.textContent = mode === 'short' ? 'Offline' : 'Server aktuell offline';
+        }
+      });
+    };
+
+    if (location.protocol === 'file:') {
+      mcNodes.forEach(el => { el.textContent = 'astakrobaten.cc'; });
+    } else {
+      const loadMc = () => {
+        fetch('/api/mc-status')
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(d => {
+            const normalized = {
+              online: Boolean(d && d.online),
+              players: { online: Number(d?.players?.online) || 0, max: Number(d?.players?.max) || 0 },
+              ts: Date.now()
+            };
+            try { sessionStorage.setItem('ast_mc_status', JSON.stringify(normalized)); } catch (_) {}
+            applyMc(normalized);
+          })
+          .catch(() => applyMc({ online: false, players: { online: 0, max: 0 } }));
+      };
+
+      try {
+        const cached = JSON.parse(sessionStorage.getItem('ast_mc_status') || 'null');
+        if (cached && Date.now() - cached.ts < 45000) {
+          applyMc(cached);
+        } else {
+          loadMc();
+        }
+      } catch (_) {
+        loadMc();
+      }
+    }
   }
 })();

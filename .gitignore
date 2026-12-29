@@ -13,6 +13,10 @@ minecraft-site/astattack/Astattack-Welt.zip
 # Laufzeit-Daten
 wichteln/data.json
 wichteln/db.json
+wichteln/data/
+
+# Lokale Backups
+_backup-*/
 
 # IDE / OS
 .idea/

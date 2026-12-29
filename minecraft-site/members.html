@@ -3,44 +3,58 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0e11" />
-  <meta name="description" content="Mitglieder & Team-Verzeichnis der Astakrobaten – Anführer, Stellvertreter und Koordinatoren im Überblick." />
-  <title>Die Astakrobaten — Mitglieder</title>
+  <meta name="theme-color" content="#0c0c0c" />
+  <meta name="description" content="Mitglieder und Team der Astakrobaten: Anführer, Stellvertreter und Koordinatoren." />
+  <title>Mitglieder | Die Astakrobaten</title>
+  <link rel="canonical" href="https://astakrobaten.cc/members" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
   <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://astakrobaten.cc/members.html">
-  <meta property="og:title" content="Die Astakrobaten — Mitglieder">
-  <meta property="og:description" content="Unser Kern-Team im Überblick: Anführer, Stellvertreter und Koordinatoren.">
-  <meta property="og:image" content="https://astakrobaten.cc/logo.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta property="og:site_name" content="Die Astakrobaten">
+<meta property="og:type" content="website">
+  <meta property="og:url" content="https://astakrobaten.cc/members">
+  <meta property="og:title" content="Mitglieder | Die Astakrobaten">
+  <meta property="og:description" content="Unser Kernteam im Überblick: Anführer, Stellvertreter und Koordinatoren.">
+  <meta property="og:image" content="https://astakrobaten.cc/assets/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/fonts/dm-sans.css">
   <link rel="stylesheet" href="site.css">
 
   <style>
-    .roster-group { margin-bottom: 40px; }
+    .roster-group { margin-bottom: 36px; }
     .roster-group:last-of-type { margin-bottom: 0; }
     .group-header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .group-header h2 {
-      font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--muted);
     }
     .group-header .count-tag {
-      font: 500 12px var(--mono); color: var(--muted);
+      font: 500 12px var(--mono); color: var(--faint);
     }
     .roster-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px;
     }
     .empty-state {
       display: none; padding: 48px 24px; text-align: center; color: var(--muted);
       border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+    .status-bar {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .online-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-hi);
+      font: 500 12.5px var(--mono); color: var(--text);
+    }
+    .online-pill i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--online);
     }
     .status-legend {
       display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -48,11 +62,57 @@
     }
     .status-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .status-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .member-card { cursor: pointer; }
+    .skin-modal {
+      position: fixed; inset: 0; z-index: 110; display: grid; place-items: center;
+      background: rgba(9, 9, 11, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0.18s ease; padding: 20px;
+    }
+    .skin-modal.open { opacity: 1; visibility: visible; }
+    .skin-card {
+      position: relative; width: min(420px, 100%);
+      background: var(--surface); border: 1px solid var(--border-hi);
+      border-radius: var(--radius); padding: 24px;
+      display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .skin-render {
+      height: 170px; border-radius: var(--radius-sm);
+      background: radial-gradient(circle at 50% 60%, rgba(255,255,255,0.06), transparent 72%), var(--bg-elevated);
+      border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden;
+    }
+    .skin-render img { max-height: 150px; width: auto; object-fit: contain; image-rendering: pixelated; }
+    .skin-close {
+      position: absolute; top: 12px; right: 12px; width: 30px; height: 30px;
+      border-radius: 2px; border: 1px solid var(--border); background: var(--bg-elevated);
+      color: var(--muted); cursor: pointer; display: grid; place-items: center;
+    }
+    .skin-close:hover { color: #fff; border-color: var(--border-hi); }
+    @media (max-width: 480px) {
+      .skin-card { grid-template-columns: 1fr; text-align: center; }
+      .skin-card .skin-actions { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .roster-grid { grid-template-columns: 1fr; }
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        width: calc(100% + 32px);
+        margin-inline: -16px;
+        padding-inline: 16px;
+        padding-bottom: 4px;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-pills .pill { white-space: nowrap; flex-shrink: 0; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="overlay-nav">
     <div class="container">
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="index.html" class="brand" aria-label="Zur Startseite">
@@ -66,16 +126,10 @@
           <a href="galerie.html">Galerie</a>
           <a href="rules.html">Regeln</a>
           <a href="contact.html">Kontakt</a>
-          <a href="astattack/astattack.html" class="nav-wiki">
-            <span>Astattack Wiki</span>
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+          <a href="astattack/astattack.html">Wiki</a>
         </div>
         <div class="nav-right">
-          <button class="ip-pill" type="button" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert" title="Server-IP kopieren">
-            <span class="status-led"></span>
-            <span>astakrobaten.cc</span>
-          </button>
+          <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener" class="nav-cta">Discord</a>
           <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
         </div>
       </nav>
@@ -86,23 +140,26 @@
         <a href="galerie.html">Galerie</a>
         <a href="rules.html">Regeln</a>
         <a href="contact.html">Kontakt</a>
-        <a href="astattack/astattack.html">Astattack Wiki <span>→</span></a>
+        <a href="astattack/astattack.html">Wiki</a>
+        <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener">Discord beitreten</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero" style="background-image:url('assets/gallery/13-creatorcup-1.jpg');background-position:center 48%">
       <div class="container">
-        <span class="label reveal"><span class="dot"></span>Team-Verzeichnis</span>
-        <h1 class="reveal" style="--d:.05s">Unsere <em>Mitglieder</em></h1>
-        <p class="sub reveal" style="--d:.1s">Wer plant die Events, wer koordiniert die Großbauten und wer hält die Infrastruktur am Laufen? Hier ist unser Kernteam nach Rängen sortiert.</p>
-        <div class="hero-meta reveal" style="--d:.15s">
-          <div class="status-legend">
-            <span><i style="background:#10b981;box-shadow:0 0 8px #10b981"></i> Online</span>
-            <span><i style="background:#f59e0b"></i> Abwesend</span>
-            <span><i style="background:#ef4444"></i> Bitte nicht stören</span>
-            <span><i style="background:#4b5563"></i> Offline</span>
+        <h1>Mitglieder</h1>
+        <p class="sub">Anführer, Stellvertreter und Koordinatoren der Astakrobaten.</p>
+        <div class="hero-meta">
+          <div class="status-bar">
+            <div class="status-legend">
+              <strong id="onlineCountText" style="color:#fff;font-weight:600;margin-right:6px">Live-Status</strong>
+              <span><i style="background:#22c55e"></i> Online</span>
+              <span><i style="background:#f59e0b"></i> Abwesend</span>
+              <span><i style="background:#ef4444"></i> Nicht stören</span>
+              <span><i style="background:#52525b"></i> Offline</span>
+            </div>
           </div>
         </div>
       </div>
@@ -110,30 +167,15 @@
 
     <section>
       <div class="container">
-        <!-- Filter & Suche -->
-        <div class="toolbar reveal">
-          <div class="filter-pills" id="roleFilters" role="tablist" aria-label="Nach Rolle filtern">
-            <button class="pill active" data-role="all" type="button">Alle <span class="count">9</span></button>
-            <button class="pill" data-role="leader" type="button">Anführer <span class="count">1</span></button>
-            <button class="pill" data-role="deputy" type="button">Stellvertreter <span class="count">3</span></button>
-            <button class="pill" data-role="senior" type="button">Senior Koord. <span class="count">2</span></button>
-            <button class="pill" data-role="coord" type="button">Koordinatoren <span class="count">3</span></button>
-          </div>
-          <div class="search-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="search" id="memberSearch" class="search-input" placeholder="Mitglied oder Titel suchen..." autocomplete="off">
-          </div>
-        </div>
-
         <div id="rosterContainer">
           <!-- 1. Anführer -->
-          <div class="roster-group reveal" data-group="leader">
+          <div class="roster-group" data-group="leader">
             <div class="group-header">
               <h2>Anführer</h2>
-              <span class="count-tag">Rang 01</span>
+              <span class="count-tag">1</span>
             </div>
             <div class="roster-grid">
-              <article class="card card-lift member-card" data-member role="leader" data-name="the_pandora07 gründer & visionär founder">
+              <article class="member-card" data-member role="leader" data-name="the_pandora07 gründer founder">
                 <div class="avatar-wrap">
                   <img src="assets/members/the_pandora07.png" alt="The_Pandora07" data-user="The_Pandora07">
                   <span class="status-dot offline" data-status="The_Pandora07" title="Status: Offline"></span>
@@ -143,7 +185,7 @@
                     <h3 class="member-name">The_Pandora07</h3>
                     <span class="member-role role-leader">Founder</span>
                   </div>
-                  <div class="member-sub">Gründer &amp; Visionär</div>
+                  <div class="member-sub">Gründer</div>
                 </div>
                 <div class="member-actions">
                   <button class="icon-btn" type="button" data-copy="The_Pandora07" data-copy-label="Name The_Pandora07 kopiert" title="Minecraft-Name kopieren">
@@ -158,13 +200,13 @@
           </div>
 
           <!-- 2. Stellvertreter -->
-          <div class="roster-group reveal" data-group="deputy">
+          <div class="roster-group" data-group="deputy">
             <div class="group-header">
               <h2>Stellvertreter</h2>
-              <span class="count-tag">Rang 02</span>
+              <span class="count-tag">3</span>
             </div>
             <div class="roster-grid">
-              <article class="card card-lift member-card" data-member role="deputy" data-name="skyfox2 architekt stellvertreter">
+              <article class="member-card" data-member role="deputy" data-name="skyfox2 manager server website stellvertreter">
                 <div class="avatar-wrap">
                   <img src="assets/members/skyfox2.png" alt="Skyfox2" data-user="Skyfox2">
                   <span class="status-dot offline" data-status="Skyfox2" title="Status: Offline"></span>
@@ -174,7 +216,7 @@
                     <h3 class="member-name">Skyfox2</h3>
                     <span class="member-role role-deputy">Stellv.</span>
                   </div>
-                  <div class="member-sub">Architekt</div>
+                  <div class="member-sub">Manager · Server &amp; Website</div>
                 </div>
                 <div class="member-actions">
                   <button class="icon-btn" type="button" data-copy="Skyfox2" data-copy-label="Name Skyfox2 kopiert" title="Minecraft-Name kopieren">
@@ -186,7 +228,7 @@
                 </div>
               </article>
 
-              <article class="card card-lift member-card" data-member role="deputy" data-name="herrplanet streber stellvertreter">
+              <article class="member-card" data-member role="deputy" data-name="herrplanet streber stellvertreter">
                 <div class="avatar-wrap">
                   <img src="assets/members/herrplanet.png" alt="HerrPlanet" data-user="HerrPlanet">
                   <span class="status-dot offline" data-status="HerrPlanet" title="Status: Offline"></span>
@@ -208,7 +250,7 @@
                 </div>
               </article>
 
-              <article class="card card-lift member-card" data-member role="deputy" data-name="mfb_kris liebhaber stellvertreter">
+              <article class="member-card" data-member role="deputy" data-name="mfb_kris liebhaber stellvertreter">
                 <div class="avatar-wrap">
                   <img src="assets/members/mfb_kris.png" alt="MFB_Kris" data-user="MFB_Kris">
                   <span class="status-dot offline" data-status="MFB_Kris" title="Status: Offline"></span>
@@ -233,13 +275,13 @@
           </div>
 
           <!-- 3. Senior Koordinatoren -->
-          <div class="roster-group reveal" data-group="senior">
+          <div class="roster-group" data-group="senior">
             <div class="group-header">
               <h2>Senior Koordinatoren</h2>
-              <span class="count-tag">Rang 03</span>
+              <span class="count-tag">2</span>
             </div>
             <div class="roster-grid">
-              <article class="card card-lift member-card" data-member role="senior" data-name="alelx_ promille senior koordinator">
+              <article class="member-card" data-member role="senior" data-name="alelx_ promille senior koordinator">
                 <div class="avatar-wrap">
                   <img src="assets/members/alelx_.png" alt="Alelx_" data-user="Alelx_">
                   <span class="status-dot offline" data-status="Alelx_" title="Status: Offline"></span>
@@ -261,7 +303,7 @@
                 </div>
               </article>
 
-              <article class="card card-lift member-card" data-member role="senior" data-name="icerice9 malocher senior koordinator">
+              <article class="member-card" data-member role="senior" data-name="icerice9 malocher senior koordinator">
                 <div class="avatar-wrap">
                   <img src="assets/members/icerice9.png" alt="Icerice9" data-user="Icerice9">
                   <span class="status-dot offline" data-status="Icerice9" title="Status: Offline"></span>
@@ -286,13 +328,13 @@
           </div>
 
           <!-- 4. Koordinatoren -->
-          <div class="roster-group reveal" data-group="coord">
+          <div class="roster-group" data-group="coord">
             <div class="group-header">
               <h2>Koordinatoren</h2>
-              <span class="count-tag">Rang 04</span>
+              <span class="count-tag">3</span>
             </div>
             <div class="roster-grid">
-              <article class="card card-lift member-card" data-member role="coord" data-name="spezikasten skywars koordinator">
+              <article class="member-card" data-member role="coord" data-name="spezikasten skywars koordinator">
                 <div class="avatar-wrap">
                   <img src="assets/members/spezikasten.png" alt="SpeziKasten" data-user="SpeziKasten">
                   <span class="status-dot offline" data-status="SpeziKasten" title="Status: Offline"></span>
@@ -314,7 +356,7 @@
                 </div>
               </article>
 
-              <article class="card card-lift member-card" data-member role="coord" data-name="shinoby_qp aktiver hase koordinator">
+              <article class="member-card" data-member role="coord" data-name="shinoby_qp aktiver hase koordinator">
                 <div class="avatar-wrap">
                   <img src="assets/members/shinoby_qp.png" alt="Shinoby_qp" data-user="Shinoby_qp">
                   <span class="status-dot offline" data-status="Shinoby_qp" title="Status: Offline"></span>
@@ -336,7 +378,7 @@
                 </div>
               </article>
 
-              <article class="card card-lift member-card" data-member role="coord" data-name="justen187 ratte koordinator">
+              <article class="member-card" data-member role="coord" data-name="justen187 ratte koordinator">
                 <div class="avatar-wrap">
                   <img src="assets/members/justen187.png" alt="Justen187" data-user="Justen187">
                   <span class="status-dot offline" data-status="Justen187" title="Status: Offline"></span>
@@ -368,24 +410,64 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container foot">
-      <div class="brand">
-        <img src="logo.png" alt="Astakrobaten Logo">
-        <div>
-          <span>Die Astakrobaten</span>
-          <small>© 2026 Community Projekt</small>
+  <!-- Minimalistisches Member-Skin-Modal -->
+  <div class="skin-modal" id="skinModal" role="dialog" aria-modal="true" aria-label="Spielerprofil">
+    <div class="skin-card">
+      <button class="skin-close" id="skinClose" type="button" aria-label="Schließen">✕</button>
+      <div class="skin-render">
+        <img id="skinBodyImg" src="" alt="">
+      </div>
+      <div>
+        <span class="badge badge-accent" id="skinRole" style="margin-bottom:8px">Rolle</span>
+        <h3 id="skinName" style="font-size:1.2rem;margin-bottom:2px">Spieler</h3>
+        <p id="skinSub" style="font-size:13px;color:var(--muted);margin-bottom:14px">Titel</p>
+        <div class="skin-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="skinCopyBtn" type="button" data-copy="" data-copy-label="">Name kopieren</button>
+          <a class="btn btn-sm" id="skinNamemcBtn" href="#" target="_blank" rel="noopener">NameMC</a>
         </div>
       </div>
-      <div class="foot-links">
-        <a href="about.html">Über uns</a>
-        <a href="members.html">Mitglieder</a>
-        <a href="galerie.html">Galerie</a>
-        <a href="rules.html">Regeln</a>
-        <a href="contact.html">Kontakt &amp; Impressum</a>
-        <a href="astattack/astattack.html">Astattack Wiki</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a href="index.html" class="brand">
+            <img src="logo.png" alt="Astakrobaten Logo">
+            <span>Die Astakrobaten</span>
+          </a>
+          <p class="foot-desc">CastCrafter Event-Community, eigene Events und Astattack auf <code>astakrobaten.cc</code>.</p>
+          <div class="foot-server-row">
+            <button type="button" class="foot-ip-btn" data-copy="astakrobaten.cc" data-copy-label="Server-IP astakrobaten.cc kopiert">astakrobaten.cc</button>
+            <span class="mc-live-pill" data-mc-live="short">Status wird geladen</span>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h3>Seiten</h3>
+          <a href="index.html">Start</a>
+          <a href="about.html">Über uns</a>
+          <a href="members.html">Mitglieder</a>
+          <a href="galerie.html">Galerie</a>
+        </div>
+        <div class="foot-col">
+          <h3>Server</h3>
+          <a href="astattack/astattack.html">Server-Wiki</a>
+          <a href="astattack/astattack.html#download">Season 4 Download</a>
+          <a href="rules.html">Regeln</a>
+          <a href="contact.html">Kontakt</a>
+        </div>
+        <div class="foot-col">
+          <h3>Community</h3>
+          <a href="https://discord.gg/kXQ8Tdaytt" target="_blank" rel="noopener">Discord Server</a>
+          <a href="contact.html#impressum">Hinweis &amp; Kontakt</a>
+          <a href="contact.html#datenschutz">Datenschutz</a>
+        </div>
       </div>
-      <p>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter. Minecraft® ist eine eingetragene Marke von Mojang Synergies AB.</p>
+      <div class="foot-bottom">
+        <span>© 2026 Die Astakrobaten · astakrobaten.cc</span>
+        <span>Nicht verbunden mit Mojang Studios, Microsoft oder CastCrafter.</span>
+      </div>
     </div>
   </footer>
 
@@ -395,66 +477,68 @@
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-    /* Filter & Suche */
-    let activeRole = 'all';
-    const searchInput = $('#memberSearch');
-    const groups = $$('[data-group]');
-    const emptyState = $('#emptyState');
-
-    function filterRoster() {
-      const q = (searchInput.value || '').trim().toLowerCase();
-      let totalVisible = 0;
-
-      groups.forEach(group => {
-        const gRole = group.dataset.group;
-        const roleMatch = activeRole === 'all' || activeRole === gRole;
-        const cards = $$('[data-member]', group);
-        let groupVisible = 0;
-
-        cards.forEach(card => {
-          const textMatch = !q || card.dataset.name.includes(q);
-          const show = roleMatch && textMatch;
-          card.style.display = show ? '' : 'none';
-          if (show) groupVisible++;
-        });
-
-        group.style.display = groupVisible > 0 ? '' : 'none';
-        totalVisible += groupVisible;
-      });
-
-      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
-    }
-
-    $$('#roleFilters .pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $$('#roleFilters .pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeRole = btn.dataset.role;
-        filterRoster();
-      });
-    });
-    searchInput.addEventListener('input', filterRoster);
-
     /* Discord Live-Status Integration */
+    const onlineCountText = $('#onlineCountText');
+    const stateLabels = { online: 'Online', idle: 'Abwesend', dnd: 'Nicht stören', offline: 'Offline' };
+
     function updateStatus() {
       fetch('/status')
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
+          let activeCount = 0;
           $$('[data-status]').forEach(el => {
             const user = el.getAttribute('data-status');
             const state = data[user] || 'offline';
+            if (state !== 'offline') activeCount++;
             el.className = 'status-dot ' + state;
-            el.title = 'Status: ' + state.toUpperCase();
+            el.title = 'Status: ' + (stateLabels[state] || state);
           });
+          if (onlineCountText) onlineCountText.textContent = `${activeCount} online`;
         })
         .catch(() => {
           $$('[data-status]').forEach(el => {
             el.className = 'status-dot offline';
           });
+          if (onlineCountText) onlineCountText.textContent = 'Discord Status';
         });
     }
     updateStatus();
     setInterval(updateStatus, 8000);
+
+    /* Member-Skin-Modal beim Klick auf eine Karte */
+    const skinModal = $('#skinModal');
+    const skinBodyImg = $('#skinBodyImg');
+    const skinName = $('#skinName');
+    const skinRole = $('#skinRole');
+    const skinSub = $('#skinSub');
+    const skinCopyBtn = $('#skinCopyBtn');
+    const skinNamemcBtn = $('#skinNamemcBtn');
+
+    const closeSkin = () => skinModal.classList.remove('open');
+
+    $('#rosterContainer').addEventListener('click', e => {
+      if (e.target.closest('.member-actions')) return;
+      const card = e.target.closest('.member-card');
+      if (!card) return;
+      const name = $('.member-name', card).textContent.trim();
+      const role = $('.member-role', card).textContent.trim();
+      const sub = $('.member-sub', card).textContent.trim();
+      const fallbackSrc = $('img', card).getAttribute('src');
+
+      skinName.textContent = name;
+      skinRole.textContent = role;
+      skinSub.textContent = sub;
+      skinCopyBtn.setAttribute('data-copy', name);
+      skinCopyBtn.setAttribute('data-copy-label', `Name ${name} kopiert`);
+      skinNamemcBtn.href = `https://de.namemc.com/profile/${encodeURIComponent(name)}`;
+      skinBodyImg.src = fallbackSrc;
+      skinBodyImg.alt = `${name} Minecraft Avatar`;
+      skinModal.classList.add('open');
+    });
+
+    $('#skinClose').addEventListener('click', closeSkin);
+    skinModal.addEventListener('click', e => { if (e.target === skinModal) closeSkin(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && skinModal.classList.contains('open')) closeSkin(); });
   })();
   </script>
 </body>
